@@ -1,0 +1,10 @@
+.venv/
+.idea/
+__pycache__/
+*.pyc
+data/*.zip
+data/*.gpkg
+data/*.shp
+data/*.tif
+boundaries/*.zip
+*.xlsx
