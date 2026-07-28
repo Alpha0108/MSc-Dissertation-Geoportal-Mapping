@@ -180,7 +180,11 @@ def fetch_and_open(res, ext, source, label):
 
     # A resource may be a zip regardless of what the URL/format said, so check the
     # real bytes: if it opens as a zip, look inside.
-    is_zip = ext == ".zip" or zipfile.is_zipfile(path)
+    # An .xlsx/.docx is technically a zip but must be opened as a document, not
+    # unpacked. Only treat as an archive if it is not a known Office format.
+    is_office = ext in (".xlsx", ".xls", ".docx")
+    is_zip = not is_office and (ext == ".zip" or zipfile.is_zipfile(path))
+    
     if is_zip:
         try:
             with zipfile.ZipFile(path) as z:
@@ -284,5 +288,5 @@ def inspect(show_url, dataset_id, compare=True):
 if __name__ == "__main__":
     # Test cases, run one at a time:
     # inspect(CA_SHOW, "942ae48f-ba0c-4e33-bb81-b6da50d9d13d")   # Montreal Ecoterritories (CRS lie)
-    inspect(UK_SHOW, "sites-of-special-scientific-interest-england3")  # SSSI (gdb-in-zip)
-    # inspect(CA_SHOW, "b00fd09f-ebe1-4b52-9717-6ef9c243d52e")  # BC SEI (image-only KML)
+    # inspect(UK_SHOW, "sites-of-special-scientific-interest-england3")  # SSSI (gdb-in-zip)
+    inspect(CA_SHOW, "b00fd09f-ebe1-4b52-9717-6ef9c243d52e")  # BC SEI (image-only KML)
