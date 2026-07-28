@@ -141,7 +141,25 @@ def show_gdb(gdb_dir):
 
 def show_table(path, ext):
     if ext in (".csv", ".txt", ".tsv"):
-        df = pd.read_csv(path, nrows=200, encoding_errors="replace", on_bad_lines="skip")
+        df = None
+        # Try delimiters in order; Quebec/French files use ';'. Fall back through
+        # the python engine which tolerates ragged/quoted rows better.
+        for sep in [",", ";", "\t"]:
+            try:
+                trial = pd.read_csv(path, nrows=200, encoding_errors="replace",
+                                    on_bad_lines="skip", sep=sep, engine="python")
+                # A correct parse yields more than one column; a wrong delimiter
+                # collapses everything into a single column.
+                if trial.shape[1] > 1:
+                    df = trial
+                    print(f"    (delimiter detected: {sep!r}, {trial.shape[1]} columns)")
+                    break
+            except Exception:
+                continue
+        if df is None:
+            # Last resort: whatever the python engine can salvage with comma.
+            df = pd.read_csv(path, nrows=200, encoding_errors="replace",
+                             on_bad_lines="skip", engine="python")
     else:
         df = pd.read_excel(path, nrows=200)
     print(f"    rows    : {len(df)} (sample)")
@@ -435,4 +453,9 @@ if __name__ == "__main__":
     # inspect(CA_SHOW, "942ae48f-ba0c-4e33-bb81-b6da50d9d13d")  # row 35 Montreal        -> Direct (geometry)
     # inspect(UK_SHOW, "sites-of-special-scientific-interest-england3")  # row 20 SSSI   -> Direct (gdb)
     # inspect(CA_SHOW, "b00fd09f-ebe1-4b52-9717-6ef9c243d52e")  # row 34 BC SEI          -> Not at all (empty kml)
-    inspect(CA_SHOW, "df106e11-4cee-425d-bd38-7e51ac674128")  # row 29 FSI (raster; TIFFs may AccessDeny)
+    # inspect(CA_SHOW, "df106e11-4cee-425d-bd38-7e51ac674128")  # row 29 FSI (raster; TIFFs may AccessDeny)
+    # inspect(UK_SHOW, "lidar-composite-digital-terrain-model-dtm-1m")  # row 13 LIDAR raster (geo-fenced from Canada) -> Unavailable (not CKAN fetchable)
+    # inspect(UK_SHOW, "road-noise-all-metrics-england-round-4")       # row 16 road noise (grid via service) -> Unavailable (not CKAN fetchable)
+    # inspect(UK_SHOW, "rail-noise-all-metrics-england-round-4")       # row 17 rail noise (grid via service) -> Unavailable (not CKAN fetchable)
+    inspect(CA_SHOW, "78a497c4-cc30-4ca6-8178-6b2b8c73fe2d")  # row 23 Butternut tree release experiment
+    pass
