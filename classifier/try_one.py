@@ -17,6 +17,7 @@ CA_SHOW = "https://open.canada.ca/data/api/3/action/package_show"
 UK_SHOW = "https://data.gov.uk/api/3/action/package_show"
 
 GIS_EXT   = (".geojson", ".json", ".gpkg", ".shp", ".kml", ".gml")
+RASTER_EXT = (".tif", ".tiff", ".geotiff", ".ecw", ".img", ".vrt")
 TABLE_EXT = (".csv", ".xlsx", ".xls", ".tsv", ".txt")
 GIS_WORDS = ("geojson", "shp", "shapefile", "gpkg", "geopackage", "gdb", "geodatabase", "kml", "gml")
 
@@ -27,6 +28,8 @@ FORMAT_HINT = {
     "shp": ".shp", "shapefile": ".shp", "kml": ".kml", "gml": ".gml",
     "csv": ".csv", "xlsx": ".xlsx", "xls": ".xls", "tsv": ".tsv",
     "zip": ".zip",
+    "tif": ".tif", "tiff": ".tif", "geotiff": ".tif", "geotif": ".tif",
+    "ecw": ".ecw", "img": ".img",
 }
 
 # ============================================================================
@@ -78,6 +81,8 @@ def score(res, ext):
     decl = (res.get("format") or "").strip().lower()
     name = (res.get("name") or "").lower()
     if ext in GIS_EXT:
+        return 0
+    if ext in RASTER_EXT:
         return 0
     if ext == ".zip" and (any(w in decl for w in GIS_WORDS) or any(w in name for w in GIS_WORDS)):
         return 1
@@ -145,6 +150,19 @@ def show_table(path, ext):
     return df
 
 
+def show_raster(path):
+    """Open a georeferenced raster and report its spatial properties."""
+    import rasterio
+    with rasterio.open(path) as src:
+        print(f"    raster  : {src.width} x {src.height}, {src.count} band(s), dtype {src.dtypes[0]}")
+        print(f"    CRS read (rasterio): {src.crs}")
+        b = src.bounds
+        print(f"    bounds  : {[round(float(v), 4) for v in (b.left, b.bottom, b.right, b.top)]}")
+        georeferenced = src.crs is not None
+        print(f"    georeferenced: {georeferenced}")
+        return georeferenced
+
+
 def open_file(path, ext):
     """Open and report. Returns (kind, obj): ('gis', gdf) / ('table', df) / ('none', None)."""
     try:
@@ -170,6 +188,10 @@ def open_file(path, ext):
             print(f"    CONFIRMED by content: opening as {ext}")
             gdf = show_gis(path)
             return "gis", gdf
+        elif ext in RASTER_EXT:
+            print(f"    CONFIRMED by content: opening as raster {ext}")
+            ok = show_raster(path)
+            return ("raster", ok) if ok else ("none", None)
         elif ext in TABLE_EXT:
             print(f"    CONFIRMED by content: opening as {ext}")
             df = show_table(path, ext)
@@ -212,8 +234,13 @@ def fetch_and_open(res, ext, source, label):
         code = e.response.status_code if e.response is not None else "?"
         print(f"    DOWNLOAD FAILED: HTTP {code} ({e})")
         if code == 403:
-            print("    NOTE: 403 with a browser-style User-Agent set. "
-                  "Server is refusing this request specifically, not a dead link.")
+            body = (e.response.text[:500] if e.response is not None else "")
+            if "amazonaws.com" in url or "AccessDenied" in body:
+                print("    NOTE: 403 AccessDenied from object storage (S3). The file is not "
+                      "publicly readable; a browser gets the same result. Permission block, not location.")
+            else:
+                print("    NOTE: 403 despite a browser-style User-Agent. Server is refusing "
+                      "this request; could be location or client based (cf. Montreal).")
         return {"status": "download_failed", "kind": "none", "obj": None}
     except Exception as e:
         print(f"    DOWNLOAD FAILED: {type(e).__name__}: {e}")
@@ -342,6 +369,8 @@ def classify(result):
         return "Unavailable", "declared data URL returned an HTML page, not data (soft failure, review)"
     if result["kind"] == "gis":
         return classify_gis(result["obj"])
+    if result["kind"] == "raster":
+        return "Direct", "georeferenced raster (CRS and extent intrinsic)"
     if result["kind"] == "table":
         return classify_table(result["obj"])
     return "Not at all", "retrieved but no parseable mappable content (EXCEPTION CASE, review)"
@@ -402,7 +431,8 @@ def inspect(show_url, dataset_id, compare=True):
 if __name__ == "__main__":
     # Run one at a time. IDs verified against the manual workbook.
     # inspect(CA_SHOW, "a221e7a0-4f46-4be7-9c5a-e29de9a3447e")   # row 39 Alberta wildfire -> Direct (lat/long)
-    # inspect(CA_SHOW, "138bb3a5-4821-4531-ba38-0f972f3e905f")  # row 27 PFOA            -> expect Unavailable (HTML returned)
-    inspect(CA_SHOW, "942ae48f-ba0c-4e33-bb81-b6da50d9d13d")  # row 35 Montreal        -> Direct (geometry)
+    # inspect(CA_SHOW, "138bb3a5-4821-4531-ba38-0f972f3e905f")  # row 27 PFOA            -> Unavailable (HTML returned)
+    # inspect(CA_SHOW, "942ae48f-ba0c-4e33-bb81-b6da50d9d13d")  # row 35 Montreal        -> Direct (geometry)
     # inspect(UK_SHOW, "sites-of-special-scientific-interest-england3")  # row 20 SSSI   -> Direct (gdb)
     # inspect(CA_SHOW, "b00fd09f-ebe1-4b52-9717-6ef9c243d52e")  # row 34 BC SEI          -> Not at all (empty kml)
+    inspect(CA_SHOW, "df106e11-4cee-425d-bd38-7e51ac674128")  # row 29 FSI (raster; TIFFs may AccessDeny)
