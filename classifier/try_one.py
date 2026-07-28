@@ -1,5 +1,17 @@
-import requests, os, zipfile, tempfile, json
+import requests, os, zipfile, tempfile, json, re
 import pandas as pd
+
+# ---------------------------------------------------------------------------
+# Fixes applied in this version:
+#  (a) _match_frac uppercases values, so a lowercase GSS code is not missed.
+#  (b) _match_frac guards empty/all-NaN columns.
+#  (c) comparison CSV printed before the verdict; it does not change the class.
+#  (d) MATCH_THRESHOLD documented as a deliberate choice.
+#  (e) __main__ ids verified against the workbook.
+#  (f) NEW: detect an HTML page returned in place of a declared data file
+#      (a 200 response whose body is a web page, not the data). Classified
+#      Unavailable, not Not-at-all, because the data was never retrieved.
+# ---------------------------------------------------------------------------
 
 CA_SHOW = "https://open.canada.ca/data/api/3/action/package_show"
 UK_SHOW = "https://data.gov.uk/api/3/action/package_show"
@@ -10,9 +22,6 @@ GIS_WORDS = ("geojson", "shp", "shapefile", "gpkg", "geopackage", "gdb", "geodat
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (dissertation audit; contact nkund@ucl.ac.uk)"}
 
-# Map a declared-format string to a provisional extension, used ONLY when the URL
-# carries no extension. This is a triage hint for deciding what to fetch, never a
-# classification. The bytes decide the class after download.
 FORMAT_HINT = {
     "geojson": ".geojson", "json": ".json", "gpkg": ".gpkg", "geopackage": ".gpkg",
     "shp": ".shp", "shapefile": ".shp", "kml": ".kml", "gml": ".gml",
@@ -20,9 +29,34 @@ FORMAT_HINT = {
     "zip": ".zip",
 }
 
+# ============================================================================
+# CLASSIFICATION PATTERNS  --  the strict knobs. Review these.
+# ----------------------------------------------------------------------------
+# DIRECT: coordinate columns detected by exact (normalised) column name, then
+# verified numeric. Range only labels geographic vs projected; both are Direct.
+LAT_EXACT = {"lat", "latitude", "y", "y_coord", "ycoord", "northing",
+             "utm_nord", "lat_dd", "latitude_dd"}
+LON_EXACT = {"lon", "long", "longitude", "x", "x_coord", "xcoord", "easting",
+             "utm_est", "lon_dd", "long_dd", "longitude_dd"}
+
+# DIRECT: OS National Grid Reference, alphanumeric e.g. SP6419046470
+NGR_RE = re.compile(r'^[A-Z]{2}\d{4,10}$')
+
+# INDIRECT (strict, machine-resolvable codes only), matched on VALUES:
+GSS_RE         = re.compile(r'^[ENSWK]\d{8}$')                    # GSS/ONS area code
+POSTCODE_UK_RE = re.compile(r'^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$')
+FSA_RE         = re.compile(r'^[A-Z]\d[A-Z]$')                    # Canadian FSA
+POSTCODE_CA_RE = re.compile(r'^[A-Z]\d[A-Z]\s*\d[A-Z]\d$')       # full CA postal
+
+# Fraction of sampled non-null values in a column that must match a pattern
+# before that column is accepted as a location handle. Set at 0.6 as a
+# deliberate tolerance for blanks/dirty rows without accepting stray matches.
+# Tunable; its sensitivity is worth reporting.
+MATCH_THRESHOLD = 0.6
+# ============================================================================
+
 
 def ext_of(url):
-    """Real extension from the URL. Empty if the URL carries none."""
     path = url.split("?")[0].lower()
     for e in GIS_EXT + TABLE_EXT + (".zip",):
         if path.endswith(e):
@@ -31,11 +65,6 @@ def ext_of(url):
 
 
 def typed(res):
-    """
-    Decide a provisional file type for a resource and say where it came from.
-    Returns (ext, source) where source is 'confirmed' (from the URL) or
-    'hint' (from the declared format field, unverified until we open the bytes).
-    """
     url_ext = ext_of(res.get("url", ""))
     if url_ext:
         return url_ext, "confirmed"
@@ -46,7 +75,6 @@ def typed(res):
 
 
 def score(res, ext):
-    """Lower is better. Uses the provisional type plus the resource name."""
     decl = (res.get("format") or "").strip().lower()
     name = (res.get("name") or "").lower()
     if ext in GIS_EXT:
@@ -68,11 +96,10 @@ def show_gis(path):
     print(f"    CRS read (geopandas): {gdf.crs}")
     print(f"    bounds  : {[round(float(v), 4) for v in gdf.total_bounds]}")
     print(f"    columns : {list(gdf.columns)}")
+    return gdf
 
 
 def show_gdb(gdb_dir):
-    """Open an ESRI File Geodatabase directory. A gdb can hold several layers,
-    so list them and open the one(s) with geometry rather than guessing."""
     import geopandas as gpd
     try:
         from pyogrio import list_layers
@@ -85,8 +112,8 @@ def show_gdb(gdb_dir):
     geom_layers = []
     for lyr in layers:
         try:
-            gdf = gpd.read_file(gdb_dir, layer=lyr, rows=1)
-            if gdf.geometry.notna().any():
+            g = gpd.read_file(gdb_dir, layer=lyr, rows=1)
+            if g.geometry.notna().any():
                 geom_layers.append(lyr)
         except Exception as e:
             print(f"    layer {lyr}: could not read ({type(e).__name__})")
@@ -94,7 +121,7 @@ def show_gdb(gdb_dir):
     print(f"    layers with geometry: {geom_layers}")
     if not geom_layers:
         print("    no geometry layer found in the gdb")
-        return
+        return None
     if len(geom_layers) > 1:
         print(f"    NOTE: {len(geom_layers)} geometry layers, opening the first")
     print(f"    opening layer: {geom_layers[0]}")
@@ -104,6 +131,7 @@ def show_gdb(gdb_dir):
     print(f"    CRS read (geopandas): {gdf.crs}")
     print(f"    bounds  : {[round(float(v), 4) for v in gdf.total_bounds]}")
     print(f"    columns : {list(gdf.columns)}")
+    return gdf
 
 
 def show_table(path, ext):
@@ -114,15 +142,13 @@ def show_table(path, ext):
     print(f"    rows    : {len(df)} (sample)")
     print(f"    columns : {list(df.columns)}")
     print(f"\n{df.head(3).to_string()[:700]}")
+    return df
 
 
 def open_file(path, ext):
-    """Open whatever we have and report what is inside. Content decides the type."""
+    """Open and report. Returns (kind, obj): ('gis', gdf) / ('table', df) / ('none', None)."""
     try:
         if ext in (".json", ".geojson"):
-            # Parse the raw JSON ourselves so we can read the declared crs member.
-            # RFC 7946 deprecates that member and geopandas/GDAL ignore it, so a wrong
-            # declaration (e.g. Montreal EPSG:4030) is invisible unless we read it here.
             with open(path, encoding="utf-8", errors="replace") as f:
                 obj = json.load(f)
             if isinstance(obj, dict) and "features" in obj:
@@ -134,24 +160,30 @@ def open_file(path, ext):
                 declared = obj.get("crs")
                 print(f"    crs member declared in file: "
                       f"{declared if declared is not None else 'none (absent)'}")
-                show_gis(path)
+                gdf = show_gis(path)
+                return "gis", gdf
             else:
                 top = list(obj.keys())[:15] if isinstance(obj, dict) else f"array of {len(obj)}"
                 print(f"    plain JSON, not GeoJSON. top level: {top}")
+                return "none", None
         elif ext in GIS_EXT:
             print(f"    CONFIRMED by content: opening as {ext}")
-            show_gis(path)
+            gdf = show_gis(path)
+            return "gis", gdf
         elif ext in TABLE_EXT:
             print(f"    CONFIRMED by content: opening as {ext}")
-            show_table(path, ext)
+            df = show_table(path, ext)
+            return "table", df
         else:
             print(f"    no handler for {ext}")
+            return "none", None
     except Exception as e:
         print(f"    COULD NOT OPEN: {e}")
+        return "none", None
 
 
 def fetch_and_open(res, ext, source, label):
-    """Download one resource, unzip if needed, then open it."""
+    """Download, unzip/gdb if needed, open. Returns {'status', 'kind', 'obj'}."""
     url = res.get("url", "")
     print(f"\n--- {label}")
     print(f"    name    : {(res.get('name') or '(unnamed)')[:70]}")
@@ -167,47 +199,42 @@ def fetch_and_open(res, ext, source, label):
         with open(path, "wb") as f:
             f.write(d.content)
         print(f"    size    : {len(d.content):,} bytes")
+
+        # A 200 response can still be the wrong thing: some servers return an
+        # HTML page (error, login wall, "moved") in place of the declared data
+        # file. Detect it here rather than parsing a web page as data.
+        head = d.content[:512].lstrip().lower()
+        if head.startswith(b"<!doctype html") or head.startswith(b"<html") or b"<head>" in head[:200]:
+            print("    RETRIEVAL PROBLEM: the response body is HTML, not the declared data file.")
+            print("    A .csv/.json URL returned a web page (error page, login wall, or moved).")
+            return {"status": "html_not_data", "kind": "none", "obj": None}
     except requests.exceptions.HTTPError as e:
         code = e.response.status_code if e.response is not None else "?"
         print(f"    DOWNLOAD FAILED: HTTP {code} ({e})")
         if code == 403:
             print("    NOTE: 403 with a browser-style User-Agent set. "
                   "Server is refusing this request specifically, not a dead link.")
-        return
+        return {"status": "download_failed", "kind": "none", "obj": None}
     except Exception as e:
         print(f"    DOWNLOAD FAILED: {type(e).__name__}: {e}")
-        return
+        return {"status": "download_failed", "kind": "none", "obj": None}
 
-    # A resource may be a zip regardless of what the URL/format said, so check the
-    # real bytes: if it opens as a zip, look inside.
-    # An .xlsx/.docx is technically a zip but must be opened as a document, not
-    # unpacked. Only treat as an archive if it is not a known Office format.
     is_office = ext in (".xlsx", ".xls", ".docx")
     is_zip = not is_office and (ext == ".zip" or zipfile.is_zipfile(path))
-    
     if is_zip:
         try:
             with zipfile.ZipFile(path) as z:
                 names = z.namelist()
                 print(f"    zip has {len(names)} files: {names[:8]}")
 
-                # A File Geodatabase is a set of cryptic files (a00000001.gdbtable etc),
-                # sometimes inside a Name.gdb/ folder, sometimes flattened at the zip
-                # root. Detect it by its signature files, not by a folder name.
                 gdb_signature = [n for n in names if n.lower().endswith((".gdbtable", ".gdbtablx"))]
                 if gdb_signature:
                     print(f"    CONFIRMED by content: File Geodatabase "
                           f"(signature: {len(gdb_signature)} .gdbtable files)")
-                    # GDAL's OpenFileGDB driver opens a directory only if its name ends
-                    # in .gdb. Some zips wrap the files in a Name.gdb/ folder; others
-                    # (e.g. this SSSI download) flatten them at the root. Normalise both
-                    # to a real *.gdb directory before handing to geopandas.
                     sample = gdb_signature[0]
                     gdb_path = os.path.join(tmp, "data.gdb")
                     os.makedirs(gdb_path, exist_ok=True)
                     if "/" in sample:
-                        # Files are under a subfolder: extract, then use that folder,
-                        # renaming it to end in .gdb if it does not already.
                         folder = sample.split("/")[0]
                         z.extractall(tmp)
                         src = os.path.join(tmp, folder)
@@ -217,20 +244,19 @@ def fetch_and_open(res, ext, source, label):
                             for f in os.listdir(src):
                                 os.replace(os.path.join(src, f), os.path.join(gdb_path, f))
                     else:
-                        # Files are flat at the zip root: extract each into data.gdb/.
                         for n in names:
                             if n.endswith("/"):
                                 continue
                             target = os.path.join(gdb_path, os.path.basename(n))
                             with z.open(n) as srcf, open(target, "wb") as dstf:
                                 dstf.write(srcf.read())
-                    show_gdb(gdb_path)
-                    return
+                    gdf = show_gdb(gdb_path)
+                    return {"status": "ok", "kind": "gis" if gdf is not None else "none", "obj": gdf}
 
                 inner = [n for n in names if n.lower().endswith(GIS_EXT + TABLE_EXT)]
                 if not inner:
                     print("    no openable file inside the zip")
-                    return
+                    return {"status": "unparseable", "kind": "none", "obj": None}
                 z.extractall(tmp)
                 inner.sort(key=lambda n: 0 if n.lower().endswith(GIS_EXT) else 1)
                 path = os.path.join(tmp, inner[0])
@@ -238,9 +264,87 @@ def fetch_and_open(res, ext, source, label):
                 print(f"    opening : {inner[0]}")
         except Exception as e:
             print(f"    ZIP FAILED: {e}")
-            return
+            return {"status": "unparseable", "kind": "none", "obj": None}
 
-    open_file(path, ext)
+    kind, obj = open_file(path, ext)
+    status = "ok" if kind != "none" else "unparseable"
+    return {"status": status, "kind": kind, "obj": obj}
+
+
+# ---------------------------------------------------------------------------
+# PART 5: the four-bucket decision. Class comes from the opened data only.
+# ---------------------------------------------------------------------------
+
+def _numeric_frac(series):
+    s = pd.to_numeric(series, errors="coerce")
+    frac = s.notna().mean() if len(s) else 0.0
+    return frac, s
+
+
+def _match_frac(series, pattern):
+    """Fraction of non-null values matching pattern. Values are uppercased and
+    stripped first, so a lowercase code still matches a case-specific pattern."""
+    vals = series.dropna().astype(str).str.strip().str.upper()
+    if len(vals) == 0:
+        return 0.0
+    return vals.apply(lambda v: bool(pattern.match(v))).mean()
+
+
+def classify_gis(gdf):
+    if gdf is None:
+        return "Not at all", "GIS resource retrieved but no geometry layer found"
+    n = len(gdf)
+    if n > 0 and gdf.geometry.notna().any():
+        gt = sorted(set(gdf.geometry.geom_type.dropna()))
+        return "Direct", f"native geometry: {n} features {gt}, CRS {gdf.crs}"
+    return "Not at all", f"GIS layer opened but empty ({n} features)"
+
+
+def classify_table(df):
+    cols = [str(c) for c in df.columns]
+    norm = {c: c.strip().lower() for c in cols}
+
+    lat_cols = [c for c in cols if norm[c] in LAT_EXACT]
+    lon_cols = [c for c in cols if norm[c] in LON_EXACT]
+    if lat_cols and lon_cols:
+        latf, lats = _numeric_frac(df[lat_cols[0]])
+        lonf, lons = _numeric_frac(df[lon_cols[0]])
+        if latf > 0.5 and lonf > 0.5:
+            geographic = (lats.dropna().between(-90, 90).mean() > 0.8 and
+                          lons.dropna().between(-180, 180).mean() > 0.8)
+            kind = "geographic lat/long" if geographic else \
+                   "projected values (outside lat/long range, CRS needed)"
+            extra = f"; {len(lat_cols)} lat-like columns (choose one)" if len(lat_cols) > 1 else ""
+            return "Direct", f"coordinate columns {lat_cols[0]}/{lon_cols[0]}, {kind}{extra}"
+
+    for c in cols:
+        if _match_frac(df[c], NGR_RE) > MATCH_THRESHOLD:
+            return "Direct", f"OS National Grid Reference in '{c}' (alphanumeric, needs conversion)"
+
+    for c in cols:
+        if _match_frac(df[c], GSS_RE) > MATCH_THRESHOLD:
+            return "Indirect", f"GSS/ONS area code in '{c}' (join to boundary file)"
+    for c in cols:
+        if _match_frac(df[c], POSTCODE_UK_RE) > MATCH_THRESHOLD:
+            return "Indirect", f"UK postcode in '{c}' (geocode via NSPL)"
+    for c in cols:
+        if _match_frac(df[c], POSTCODE_CA_RE) > MATCH_THRESHOLD or _match_frac(df[c], FSA_RE) > MATCH_THRESHOLD:
+            return "Indirect", f"Canadian postal/FSA code in '{c}' (join to StatCan FSA)"
+
+    return "Not at all", f"no coordinate columns and no recognised location code (strict); columns={cols}"
+
+
+def classify(result):
+    """Turn a fetch result into (class, reason)."""
+    if result["status"] == "download_failed":
+        return "Unavailable", "retrieval failed (dead link, timeout, or refused)"
+    if result["status"] == "html_not_data":
+        return "Unavailable", "declared data URL returned an HTML page, not data (soft failure, review)"
+    if result["kind"] == "gis":
+        return classify_gis(result["obj"])
+    if result["kind"] == "table":
+        return classify_table(result["obj"])
+    return "Not at all", "retrieved but no parseable mappable content (EXCEPTION CASE, review)"
 
 
 def inspect(show_url, dataset_id, compare=True):
@@ -268,25 +372,37 @@ def inspect(show_url, dataset_id, compare=True):
             scored.append((s, res, ext, source))
 
     if not scored:
-        print("\nNo openable resource. Would classify as Unavailable or Not at all.")
+        print("\nNo openable resource via API (only services/HTML).")
+        print("\n" + "=" * 78)
+        print("CLASSIFICATION: Unavailable")
+        print("REASON        : only service endpoints or HTML; no downloadable data resource")
+        print("=" * 78)
         return
 
     scored.sort(key=lambda x: x[0])
     best = scored[0]
-    fetch_and_open(best[1], best[2], best[3], f"BEST CANDIDATE (priority {best[0]}, {best[3]})")
+    result = fetch_and_open(best[1], best[2], best[3], f"BEST CANDIDATE (priority {best[0]}, {best[3]})")
 
-    # If a GIS resource and a tabular resource both exist, open the tabular one too.
-    # This is what catches the NFI and SSSI case, where the CSV is geometry-stripped
-    # while only the GIS format carries the polygons.
+    # Corroboration only: if a GIS resource was chosen, also open a tabular one so
+    # the geometry-stripped-CSV case is VISIBLE. This does NOT change the class,
+    # which rests on the best (GIS) resource. Printed before the verdict for order.
     if compare and best[0] <= 1:
         tabular = [(r, e, sr) for s, r, e, sr in scored if s == 2]
         if tabular:
             r, e, sr = tabular[0]
-            fetch_and_open(r, e, sr, "COMPARISON: tabular resource from the same dataset")
+            fetch_and_open(r, e, sr, "COMPARISON (corroboration only, not used for the class)")
+
+    cls, reason = classify(result)
+    print("\n" + "=" * 78)
+    print(f"CLASSIFICATION: {cls}")
+    print(f"REASON        : {reason}")
+    print("=" * 78)
 
 
 if __name__ == "__main__":
-    # Test cases, run one at a time:
-    # inspect(CA_SHOW, "942ae48f-ba0c-4e33-bb81-b6da50d9d13d")   # Montreal Ecoterritories (CRS lie)
-    # inspect(UK_SHOW, "sites-of-special-scientific-interest-england3")  # SSSI (gdb-in-zip)
-    inspect(CA_SHOW, "b00fd09f-ebe1-4b52-9717-6ef9c243d52e")  # BC SEI (image-only KML)
+    # Run one at a time. IDs verified against the manual workbook.
+    # inspect(CA_SHOW, "a221e7a0-4f46-4be7-9c5a-e29de9a3447e")   # row 39 Alberta wildfire -> Direct (lat/long)
+    # inspect(CA_SHOW, "138bb3a5-4821-4531-ba38-0f972f3e905f")  # row 27 PFOA            -> expect Unavailable (HTML returned)
+    inspect(CA_SHOW, "942ae48f-ba0c-4e33-bb81-b6da50d9d13d")  # row 35 Montreal        -> Direct (geometry)
+    # inspect(UK_SHOW, "sites-of-special-scientific-interest-england3")  # row 20 SSSI   -> Direct (gdb)
+    # inspect(CA_SHOW, "b00fd09f-ebe1-4b52-9717-6ef9c243d52e")  # row 34 BC SEI          -> Not at all (empty kml)
