@@ -1,0 +1,41 @@
+row,portal,id,manual_class,script_class,agree,reason
+1,UK,,Direct,off-catalogue (not run),n/a,no CKAN record for the audited product
+2,UK,15e22b84-a640-4487-8ed8-e46adc753e75,Unavailable,Unavailable,yes,"resolves but no fetchable file resource (services/HTML only, or 0 resources)"
+3,UK,8034d47a-ba8a-4978-aca0-bd5d6e870536,Direct,Unavailable,NO,not resolved (HTTP 404)
+4,UK,,Direct,off-catalogue (not run),n/a,no CKAN record for the audited product
+5,UK,,Direct,off-catalogue (not run),n/a,no CKAN record for the audited product
+6,UK,,Not at all,off-catalogue (not run),n/a,no CKAN record for the audited product
+7,UK,,Indirect,off-catalogue (not run),n/a,no CKAN record for the audited product
+8,UK,risk-of-flooding-from-rivers-and-sea-climate-change-1,Direct,Unavailable,NO,"resolves but no fetchable file resource (services/HTML only, or 0 resources)"
+9,UK,event-duration-monitoring-storm-overflows-annual-returns,Direct,Not at all,NO,"no coordinate columns and no recognised location code (strict); columns=[' ', 'EDM Annual Returns - Long-term Trends', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4', 'Unnamed: 5', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9', 'Unnamed: 10', 'Unnamed: 11']"
+10,UK,statutory-main-river-map,Direct,Direct,yes,"native geometry: 183911 features ['MultiLineString'], CRS EPSG:27700"
+11,UK,national-coastal-erosion-risk-mapping-ncerm-national-2024,Direct,Direct,yes,"native geometry: 7501 features ['MultiPolygon'], CRS EPSG:27700"
+12,UK,,Indirect,off-catalogue (not run),n/a,no CKAN record for the audited product
+13,UK,lidar-composite-digital-terrain-model-dtm-1m,Direct,Unavailable,NO,"resolves but no fetchable file resource (services/HTML only, or 0 resources)"
+14,UK,vertical-aerial-photography + oblique-aerial-photography,Direct,Direct,yes,"split product, best-of (14a:Direct | 14b:Direct)"
+15,UK,permitted-waste-sites-authorised-landfill-site-boundaries1 + historic-landfill-sites1,Direct,Direct,yes,"split product, best-of (15a:Direct | 15b:Direct)"
+16,UK,road-noise-all-metrics-england-round-4,Direct,Unavailable,NO,"resolves but no fetchable file resource (services/HTML only, or 0 resources)"
+17,UK,rail-noise-all-metrics-england-round-4,Direct,Unavailable,NO,"resolves but no fetchable file resource (services/HTML only, or 0 resources)"
+18,UK,national-forest-inventory-england-2023,Direct,Unavailable,NO,"resolves but no fetchable file resource (services/HTML only, or 0 resources)"
+19,UK,national-trees-outside-woodland-map,Direct,Direct,yes,"native geometry: 1571966 features ['MultiPolygon'], CRS EPSG:27700"
+20,UK,sites-of-special-scientific-interest-england3,Direct,Direct,yes,"native geometry: 4128 features ['MultiPolygon'], CRS EPSG:27700"
+21,CA,1e034481-bf43-4f8f-9f95-b110c45ab7f1,Direct,Not at all,NO,"no coordinate columns and no recognised location code (strict); columns=['GeoID', 'ID', 'Min.lat', 'FstQu.lat', 'Medianlat', 'Meanlat', 'TrdQu.lat', 'Max.lat', 'Mode.lat', 'Min.lon', 'FstQu.lon', 'Medianlon', 'Meanlon', 'TrdQu.lon', 'Max.lon', 'Mode.lon', 'MedianlonJ', 'MedianlatJ', 'LCI.lat', 'UCI.lat', 'LCI.lon', 'UCI.lon', 'time']"
+22,CA,fa10c7d6-2308-4d13-9db6-60686c86646a,Indirect,Not at all,NO,"no coordinate columns and no recognised location code (strict); columns=['#Unit: °C', ' Missing: -99.9']"
+23,CA,78a497c4-cc30-4ca6-8178-6b2b8c73fe2d,Direct,Direct,yes,"coordinate columns UTM_NORD/UTM_EST, projected values (outside lat/long range, CRS needed)"
+24,CA,0a7619fd-2ffe-44b5-9027-3dfcec0866fd,Indirect,Indirect,yes,Canadian postal/FSA code in 'CLIENTPCODE' (join to StatCan FSA)
+25,CA,1b36a356-defd-4813-acea-47bc3abd859b,Indirect,Unavailable,NO,"declared data URL returned an HTML page, not data (soft failure, review)"
+26,CA,b6b6d5a6-bded-4b6e-9e8a-17f6e1b538dc,Direct,Direct,yes,"native geometry: 319 features ['Point'], CRS EPSG:4326"
+27,CA,138bb3a5-4821-4531-ba38-0f972f3e905f,Not at all,Unavailable,NO,"declared data URL returned an HTML page, not data (soft failure, review)"
+28,CA,a13a2575-5bda-4bfd-a9b1-5bd2dd583f09,Direct,Direct,yes,"native geometry: 13 features ['MultiPolygon'], CRS EPSG:3978"
+29,CA,df106e11-4cee-425d-bd38-7e51ac674128,Direct,Unavailable,NO,"retrieval failed (dead link, timeout, or refused)"
+30,CA,957782bf-847c-4644-a757-e383c0057995,Direct,Unavailable,NO,"declared data URL returned an HTML page, not data (soft failure, review)"
+31,CA,123c09b7-4c5b-48d3-9eed-9bb82fc255fb,Direct,Direct,yes,"native geometry: 26 features ['Polygon'], CRS EPSG:4326"
+32,CA,c7c19fd6-d004-46d1-83cf-cdd687c3588e,Indirect,Not at all,NO,"no coordinate columns and no recognised location code (strict); columns=['ECA_NUMBER', 'OPERATION_STATUS', 'DISTRICT_OFFICE', 'REGION', 'CLIENT_NAME', 'SITE_NAME', 'SITE_MUNICIPALITY', 'SITE_LOCATION']"
+33,CA,97d2f5f1-0c45-445a-987a-7f0f94921de0,Unavailable,Unavailable,yes,"retrieval failed (dead link, timeout, or refused)"
+34,CA,b00fd09f-ebe1-4b52-9717-6ef9c243d52e,Not at all,Not at all,yes,"retrieved but no parseable mappable content (EXCEPTION CASE, review)"
+35,CA,942ae48f-ba0c-4e33-bb81-b6da50d9d13d,Direct,Direct,yes,"native geometry: 10 features ['Polygon'], CRS EPSG:4030"
+36,CA,aeab8462-5970-43bb-b3ff-a0e4dc166fac,Not at all,Not at all,yes,"retrieved but no parseable mappable content (EXCEPTION CASE, review)"
+37,CA,7e3a8ea0-4106-4b79-8c86-4a907807c145,Direct,Direct,yes,"native geometry: 1025 features ['MultiPolygon', 'Polygon'], CRS EPSG:3400"
+38,CA,1b52d557-bc53-44bc-97dd-b4d6301d967a,Indirect,Not at all,NO,"no coordinate columns and no recognised location code (strict); columns=['Site Location', 'Year', 'Abundance', 'Total Sites', 'Total Area']"
+39,CA,a221e7a0-4f46-4be7-9c5a-e29de9a3447e,Direct,Direct,yes,"coordinate columns LATITUDE/LONGITUDE, geographic lat/long"
+40,CA,14be6566-5e91-4553-9049-857bcfc0f7ca,Direct,Direct,yes,"native geometry: 1177 features ['GeometryCollection', 'LineString', 'Point'], CRS EPSG:4326"
