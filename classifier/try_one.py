@@ -80,6 +80,10 @@ def typed(res):
 def score(res, ext):
     decl = (res.get("format") or "").strip().lower()
     name = (res.get("name") or "").lower()
+    # Documentation resources (dictionaries, readmes, guides) are not the data.
+    # Demote them so a real data resource is preferred when both exist.
+    is_doc = any(w in name for w in ("dictionary", "readme", "read me", "guide",
+                                     "metadata", "specification", "user manual"))
     if ext in GIS_EXT:
         return 0
     if ext in RASTER_EXT:
@@ -87,7 +91,7 @@ def score(res, ext):
     if ext == ".zip" and (any(w in decl for w in GIS_WORDS) or any(w in name for w in GIS_WORDS)):
         return 1
     if ext in TABLE_EXT:
-        return 2
+        return 8 if is_doc else 2
     if ext == ".zip":
         return 3
     return 99
@@ -457,5 +461,6 @@ if __name__ == "__main__":
     # inspect(UK_SHOW, "lidar-composite-digital-terrain-model-dtm-1m")  # row 13 LIDAR raster (geo-fenced from Canada) -> Unavailable (not CKAN fetchable)
     # inspect(UK_SHOW, "road-noise-all-metrics-england-round-4")       # row 16 road noise (grid via service) -> Unavailable (not CKAN fetchable)
     # inspect(UK_SHOW, "rail-noise-all-metrics-england-round-4")       # row 17 rail noise (grid via service) -> Unavailable (not CKAN fetchable)
-    inspect(CA_SHOW, "78a497c4-cc30-4ca6-8178-6b2b8c73fe2d")  # row 23 Butternut tree release experiment
+    # inspect(CA_SHOW, "78a497c4-cc30-4ca6-8178-6b2b8c73fe2d")  # row 23 Butternut tree release experiment
+    inspect(CA_SHOW, "0a7619fd-2ffe-44b5-9027-3dfcec0866fd")  # row 24 EnerGuide Rating System Open Data (Natural Resources Canada)
     pass
