@@ -462,5 +462,5 @@ if __name__ == "__main__":
     # inspect(UK_SHOW, "road-noise-all-metrics-england-round-4")       # row 16 road noise (grid via service) -> Unavailable (not CKAN fetchable)
     # inspect(UK_SHOW, "rail-noise-all-metrics-england-round-4")       # row 17 rail noise (grid via service) -> Unavailable (not CKAN fetchable)
     # inspect(CA_SHOW, "78a497c4-cc30-4ca6-8178-6b2b8c73fe2d")  # row 23 Butternut tree release experiment
-    inspect(CA_SHOW, "0a7619fd-2ffe-44b5-9027-3dfcec0866fd")  # row 24 EnerGuide Rating System Open Data (Natural Resources Canada)
+    # inspect(CA_SHOW, "0a7619fd-2ffe-44b5-9027-3dfcec0866fd")  # row 24 EnerGuide Rating System Open Data (Natural Resources Canada)
     pass
