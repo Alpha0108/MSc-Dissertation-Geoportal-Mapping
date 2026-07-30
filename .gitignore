@@ -8,3 +8,5 @@ data/*.shp
 data/*.tif
 boundaries/*.zip
 *.xlsx
+.env 
+classifier/test.tif 
