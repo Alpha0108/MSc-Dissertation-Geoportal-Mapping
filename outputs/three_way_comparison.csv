@@ -1,0 +1,43 @@
+row,portal,id,manual,det,llm,det_vs_manual,llm_vs_manual,llm_vs_det,llm_handle,llm_reason
+1,UK,,Direct,off-catalogue (not run),no data (off-catalogue),,n/a,n/a,,
+2,UK,15e22b84-a640-4487-8ed8-e46adc753e75,Unavailable,Unavailable,no data retrieved,yes,n/a,n/a,,nothing to send the LLM
+3,UK,8034d47a-ba8a-4978-aca0-bd5d6e870536,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+4,UK,,Direct,off-catalogue (not run),no data (off-catalogue),,n/a,n/a,,
+5,UK,,Direct,off-catalogue (not run),no data (off-catalogue),,n/a,n/a,,
+6,UK,,Not at all,off-catalogue (not run),no data (off-catalogue),,n/a,n/a,,
+7,UK,,Indirect,off-catalogue (not run),no data (off-catalogue),,n/a,n/a,,
+8,UK,risk-of-flooding-from-rivers-and-sea-climate-change-1,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+9,UK,event-duration-monitoring-storm-overflows-annual-returns,Direct,Not at all,Not at all,NO,NO,yes,,"The dataset contains national-level statistical summary totals for storm overflows over multiple years, with no geographic identifiers, coordinates, postcodes, or place names."
+10,UK,statutory-main-river-map,Direct,Direct,Direct,yes,yes,yes,Geometry,"The data includes native geometry types (MultiLineString) and projected sample coordinates under a specified CRS (EPSG:27700), requiring no external lookup."
+11,UK,national-coastal-erosion-risk-mapping-ncerm-national-2024,Direct,Direct,Direct,yes,yes,yes,Geometry,"The data includes native geometry types (MultiPolygon), a Coordinate Reference System (EPSG:27700), and representative coordinates, meaning it carries geometry directly without needing an external lookup."
+12,UK,,Indirect,off-catalogue (not run),no data (off-catalogue),,n/a,n/a,,
+13,UK,lidar-composite-digital-terrain-model-dtm-1m,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+14a,UK,vertical-aerial-photography,Direct,Direct,Direct,yes,yes,yes,"MultiPolygon geometry, sample coordinates, and os_ref","The data contains native geometry of type 'MultiPolygon' with a coordinate reference system (EPSG:27700) and sample representative coordinates, as well as an 'os_ref' column."
+14b,UK,oblique-aerial-photography,Direct,Direct,Direct,yes,yes,yes,"easting, northing, os_ref","The data contains explicit 'easting' and 'northing' coordinate columns, point geometries, and an 'os_ref' British National Grid reference column."
+15a,UK,permitted-waste-sites-authorised-landfill-site-boundaries1,Direct,Direct,Direct,yes,yes,yes,"['Geometry', 'ctroid_x', 'ctroid_y', 'ngr']","The data contains native geometry types ('MultiPolygon'), coordinate columns ('ctroid_x', 'ctroid_y'), and a grid reference ('ngr'), allowing it to be placed directly on a map."
+15b,UK,historic-landfill-sites1,Direct,Direct,Direct,yes,yes,yes,"geometry, easting, northing","The data contains native geometry of type MultiPolygon with a CRS and explicit easting and northing columns, allowing immediate mapping without external lookups."
+16,UK,road-noise-all-metrics-england-round-4,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+17,UK,rail-noise-all-metrics-england-round-4,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+18,UK,national-forest-inventory-england-2023,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+19,UK,national-trees-outside-woodland-map,Direct,Direct,Direct,yes,yes,yes,Geometry types,"The data includes native MultiPolygon geometry and projected coordinates in EPSG:27700 (British National Grid easting/northing), allowing direct mapping without external lookups."
+20,UK,sites-of-special-scientific-interest-england3,Direct,Direct,Direct,yes,yes,yes,Geometry (MultiPolygon) / EPSG:27700,"The data includes native geometry types ('MultiPolygon') and easting/northing coordinate values in the British National Grid CRS (EPSG:27700), allowing it to be placed directly on a map."
+21,CA,1e034481-bf43-4f8f-9f95-b110c45ab7f1,Direct,Not at all,Direct,NO,yes,NO,"Min.lat, FstQu.lat, Medianlat, Meanlat, TrdQu.lat, Max.lat, Mode.lat, Min.lon, FstQu.lon, Medianlon, Meanlon, TrdQu.lon, Max.lon, Mode.lon","The dataset contains explicit latitude and longitude columns such as Min.lat, Max.lat, Min.lon, and Max.lon, which directly provide coordinates for mapping."
+22,CA,fa10c7d6-2308-4d13-9db6-60686c86646a,Indirect,Not at all,Indirect,NO,yes,NO,SourceClimID,The data contains a station identifier (SourceClimID: 3036680) which acts as a location handle requiring an external lookup to obtain geographic coordinates.
+23,CA,78a497c4-cc30-4ca6-8178-6b2b8c73fe2d,Direct,Direct,Direct,yes,yes,yes,"ZONE, UTM_EST, UTM_NORD","The dataset contains UTM coordinate columns ('ZONE', 'UTM_EST', 'UTM_NORD') with specific numeric values that can be plotted directly on a map."
+24,CA,0a7619fd-2ffe-44b5-9027-3dfcec0866fd,Indirect,Indirect,Indirect,yes,yes,yes,"CLIENTCITY, CLIENTPCODE, PROVINCE","The dataset contains columns 'CLIENTCITY', 'CLIENTPCODE', and 'PROVINCE', which serve as location handles requiring a lookup or join to be mapped."
+25,CA,1b36a356-defd-4813-acea-47bc3abd859b,Indirect,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+26,CA,b6b6d5a6-bded-4b6e-9e8a-17f6e1b538dc,Direct,Direct,Direct,yes,yes,yes,"Latitude, Longitude","The dataset contains explicit 'Latitude' and 'Longitude' columns alongside native Point geometry, allowing direct placement on a map."
+27,CA,138bb3a5-4821-4531-ba38-0f972f3e905f,Not at all,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+28,CA,a13a2575-5bda-4bfd-a9b1-5bd2dd583f09,Direct,Direct,Direct,yes,yes,yes,Geometry (MultiPolygon),"The data contains native geometry types (MultiPolygon) and projected coordinate sample values in EPSG:3978, meaning it carries location data directly without requiring an external lookup."
+29,CA,df106e11-4cee-425d-bd38-7e51ac674128,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+30,CA,957782bf-847c-4644-a757-e383c0057995,Direct,Unavailable,no data retrieved,NO,n/a,n/a,,nothing to send the LLM
+31,CA,123c09b7-4c5b-48d3-9eed-9bb82fc255fb,Direct,Direct,Direct,yes,yes,yes,Geometry,"The data includes native polygon geometry with CRS EPSG:4326 and sample representative coordinate pairs, allowing it to be mapped directly without external lookups."
+32,CA,c7c19fd6-d004-46d1-83cf-cdd687c3588e,Indirect,Not at all,Indirect,NO,yes,NO,"SITE_MUNICIPALITY, SITE_LOCATION","The data includes administrative and geographic location handles such as 'SITE_MUNICIPALITY' and 'SITE_LOCATION' (which contains street addresses, lot and concession descriptions, and township names), requiring geocoding or a lookup to be placed on a map."
+33,CA,97d2f5f1-0c45-445a-987a-7f0f94921de0,Unavailable,Unavailable,no data retrieved,yes,n/a,n/a,,nothing to send the LLM
+34,CA,b00fd09f-ebe1-4b52-9717-6ef9c243d52e,Not at all,Not at all,no data retrieved,yes,n/a,n/a,,nothing to send the LLM
+35,CA,942ae48f-ba0c-4e33-bb81-b6da50d9d13d,Direct,Direct,Direct,yes,yes,yes,Geometry,"The dataset contains native geometry types ('Polygon') with coordinate representations, meaning it carries geometry directly without requiring external lookups."
+36,CA,aeab8462-5970-43bb-b3ff-a0e4dc166fac,Not at all,Not at all,no data retrieved,yes,n/a,n/a,,nothing to send the LLM
+37,CA,7e3a8ea0-4106-4b79-8c86-4a907807c145,Direct,Direct,Direct,yes,yes,yes,Geometry,"The data includes native geometry types (MultiPolygon, Polygon) and projected coordinate values in a specified CRS, requiring no external lookup."
+38,CA,1b52d557-bc53-44bc-97dd-b4d6301d967a,Indirect,Not at all,Indirect,NO,yes,NO,Site Location,The dataset contains a 'Site Location' column with place names such as 'Covehead Pond' and 'Long Pond' which require a lookup to be placed on a map.
+39,CA,a221e7a0-4f46-4be7-9c5a-e29de9a3447e,Direct,Direct,Direct,yes,yes,yes,"LATITUDE, LONGITUDE",The dataset contains explicit LATITUDE and LONGITUDE coordinate columns with numeric decimal values for each record.
+40,CA,14be6566-5e91-4553-9049-857bcfc0f7ca,Direct,Direct,Direct,yes,yes,yes,"latitude, longitude, X, Y, geometry",The dataset contains explicit 'latitude' and 'longitude' columns along with native geometry types and sample coordinate values.
