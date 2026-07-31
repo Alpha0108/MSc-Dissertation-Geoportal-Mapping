@@ -1,0 +1,65 @@
+id,bucket_auto,llm_class,llm_reason,llm_handle
+special-areas-of-conservation-sac-interest-feature-details,Direct,Direct,"The dataset contains explicit EASTING and NORTHING columns with numeric coordinate values (e.g., 644487, 250946), which can be directly plotted on a map.","EASTING, NORTHING"
+habitat-point-records-from-1985-university-of-bristol-upper-severn-estuary-survey,Direct,Direct,The dataset contains explicit 'Latitude' and 'Longitude' columns with valid coordinate values alongside a 'Projection' column (WGS84).,"Latitude, Longitude"
+local-resilience-forums-december-2017-boundaries-ew-buc,Direct,Direct,"The dataset contains native geometry types (MultiPolygon, Polygon) and explicit coordinate columns (bng_e, bng_n, long, lat), allowing it to be placed directly on a map.","Geometry, bng_e, bng_n, long, lat"
+cover-of-land-cover-map-2007-broad-habitat-classes-in-the-upstream-catchment-of-the-20-wessex-c,Direct,Direct,"The dataset includes 'EASTING', 'NORTHING', and 'NGR' (National Grid Reference) columns which provide direct spatial coordinates for mapping.","EASTING, NORTHING, NGR"
+habitat-point-records-from-1994-mncr-north-uist-benbecula-and-south-uist-lagoon-survey,Direct,Direct,"The dataset contains explicit 'Latitude' and 'Longitude' columns with decimal degree values and a 'Projection' column specifying WGS84, allowing immediate mapping without external lookup.","Latitude, Longitude"
+water-framework-directive-2nd-cycle-interim-status2,Direct,no data retrieved,nothing to send,
+counties-and-unitary-authorities-april-2019-boundaries-uk-bgc1,Direct,Direct,"The data includes native geometry types (MultiPolygon, Polygon) and coordinate columns such as 'bng_e', 'bng_n', 'long', and 'lat', providing direct spatial positioning without needing external lookups.","Geometry, bng_e, bng_n, long, lat"
+bristol-city-council-tenders-over-5000,Direct,Indirect,"The dataset contains columns for supplier location details such as town, county, and postcode (e.g., supplier_town, supplier_county, supplier_postcode) which can be used for geocoding.","supplier_town, supplier_county, supplier_postcode"
+laboratory-test-figures-statutory-exotic-viruses-small-ruminants-2013,Direct,Not at all,"The dataset contains administrative and testing information such as species class, test codes, and test descriptions, but has no columns or values representing geographic locations or handles.",
+integrated-care-boards-july-2022-boundaries-en-bgc,Direct,Direct,"The data contains native geometry types (MultiPolygon, Polygon) and easting/northing coordinates (BNG_E, BNG_N) as well as longitude and latitude columns.","['BNG_E', 'BNG_N', 'LONG', 'LAT', 'geometry']"
+at-sea-densities-of-shag-in-the-breeding-season,Direct,Direct,"The data contains native point geometry and explicit eastings and northings columns in the British National Grid CRS (EPSG:27700), requiring no external lookup.","Geometry, EASTINGS, NORDINGS"
+fault-or-fracture-trace1,Direct,PARSE_ERROR,LLM did not return valid JSON,
+twbc-local-plan-2006-highway-improvement-scheme-tp1013,Direct,Direct,"The data includes native LineString geometry with coordinates in a recognized CRS (EPSG:4326), meaning no external lookup is needed.",Geometry
+species-point-records-from-1994-mncr-ardnamurchan-peninsula-sublittoral-survey,Direct,Direct,The dataset contains explicit Latitude and Longitude columns with valid numeric coordinate values for each record.,"Latitude, Longitude"
+habitat-point-records-from-1980-brathay-exploration-group-foula-littoral-survey,Direct,Direct,The dataset contains explicit 'Latitude' and 'Longitude' columns providing coordinate data along with a 'Projection' column.,"Latitude, Longitude"
+regions-december-2020-boundaries-en-bgc,Direct,Direct,"The data includes native geometry types (MultiPolygon, Polygon) and coordinate columns such as BNG_E, BNG_N, LONG, and LAT, allowing it to be placed directly on a map.","Geometry, BNG_E, BNG_N, LONG, LAT"
+combined-authorities-december-2019-boundaries-en-bfc1,Direct,Direct,"The data includes native geometry types ('MultiPolygon', 'Polygon'), a CRS (EPSG:27700), coordinate columns ('bng_e', 'bng_n', 'long', 'lat'), and sample representative coordinates.","Geometry, bng_e, bng_n, long, lat"
+seats,Direct,Direct,"The dataset contains explicit point geometry types and sample coordinate pairs with an EPSG:4326 CRS, allowing it to be placed directly on a map without lookups.",Geometry (Point)
+approved-venues-for-civil-ceremonies-in-causeway-coast-and-glens-borough-council-20161,Direct,Direct,"The data includes native point geometry with coordinate values in EPSG:4326 (latitude and longitude), allowing direct mapping without external lookups.",Geometry
+m-microti-spoligotype-patterns-recovered-in-gb,Direct,Not at all,"The dataset contains spoligotype patterns and numerical codes related to M. microti strains, with no location handles, coordinates, or geographic identifiers present.",
+land-values,Indirect,Indirect,"The dataset contains administrative names and codes such as 'District', 'Region', 'LA code', and 'Region code' which require a lookup to map geometries.","Region code, Region, LA code, District"
+contracts-finder-notices-03-2016,Indirect,Indirect,"The dataset contains address-related columns such as streetAddress, locality, region, and postalCode under the buyer information, which serve as location handles.","releases/0/buyer/address/postalCode, releases/0/buyer/address/locality, releases/0/buyer/address/region, releases/0/buyer/address/streetAddress"
+housing-commitments-in-cambridgeshire-31-03-20161,Indirect,Indirect,"The data contains district names and administrative codes (e.g., 'E07000008', 'Cambridge') which require a lookup or join to be mapped.","['Code', 'District']"
+empvacdea,Indirect,Indirect,The data includes administrative area names and statistical codes ('DEA2014' and 'District Electoral Area') which require a spatial lookup to map.,"DEA2014, District Electoral Area"
+tfgm-pay-multiple,Not at all,Indirect,"The data includes the organisation name 'Transport for Greater Manchester', which provides a place/administrative name handle that could be mapped via external lookup.",Organisation Name
+kpi-rm83,Not at all,Not at all,"The dataset contains KPI metrics and time periods with no geographic coordinates, names, or location handles present in the columns.",
+kpi-ascof3a,Not at all,Not at all,"The dataset contains KPI metrics and time periods, but has no columns or values representing coordinates, postcodes, or place names.",
+kpi-phof44a,Not at all,Not at all,"The columns contain KPI identifiers, names, values, and time periods, but no geographic coordinates, place names, or location handles.",
+kpi-sla13b,Not at all,Not at all,"The dataset contains performance metrics (KPIs) over various time periods, but lacks any geographic coordinates, location names, or area codes.",
+uk-public-procurement-notices-july-2024,Not at all,no data retrieved,nothing to send,
+scottish-parliamentary-regions-december-2024-names-and-codes-in-sc,Not at all,Indirect,"The data contains administrative codes and names ('SPR24CD' and 'SPR24NM') which require a lookup to be placed on a map, despite the CRS being specified.","SPR24CD, SPR24NM"
+producers-transferring-wholesale-milk-quota-by-county-2001-to-2002,Not at all,Indirect,"The dataset contains administrative region names (County Names such as Avon, Bedfordshire, and Berkshire) which can be mapped via a lookup.",County Name
+unmanned-aerial-vehicle-images-of-drought-stressed-european-beech-forests-in-the-rhn-biosp-2020,Not at all,no data retrieved,nothing to send,
+soil-metals-data-2007-countryside-survey,Not at all,no data retrieved,nothing to send,
+laboratory-tests-small-ruminant-samples-2007,Not at all,Not at all,"The dataset contains columns related to year, species, and test types, but lacks any coordinates, place names, or location handles.",
+birth-registrations-by-month-since-january-2009-to-november-2011,Not at all,Indirect,"The dataset contains a 'Government Regions' column with names of geographic regions, which can be mapped using external boundary lookups.",Government Regions
+countryside-survey-1984-estimates-of-linear-feature-lengths-in-great-britain,Not at all,no data retrieved,nothing to send,
+defra-resource-capital-budget,Not at all,no data retrieved,nothing to send,
+number-of-confirmed-cases-of-fse-in-domestic-cats-by-year-reported,Not at all,Not at all,"The data only contains 'Year Reported' and 'No. of cases', with no location handles, coordinates, or geographic references of any kind.",
+driving-data-for-the-period-2000-2025-for-running-the-jules-land-surface-model-over-kenya,Not at all,no data retrieved,nothing to send,
+ofwat-board-and-senior-management-expenses,Not at all,no data retrieved,nothing to send,
+department-for-chlidren-education-lifelong-learning-and-skills-december-2022-names-and-codes-in,Not at all,Indirect,"The data contains administrative codes and names ('DCELLS22CD', 'DCELLS22NM') which are location handles requiring a lookup to map, but no direct coordinates or geometry.","DCELLS22CD, DCELLS22NM"
+topsoil-physico-chemical-properties-from-the-ukceh-countryside-survey-great-britain-2021,Not at all,no data retrieved,nothing to send,
+organogram-leasehold-advisory-service,Not at all,Not at all,"The dataset contains columns related to government workforce pay and structure, with no geographic coordinates, postcodes, or location names.",
+resolving-workplace-disputes-consultation-impact-assessment,Unavailable,no data (Unavailable),,
+house_price_index_guidance,Unavailable,no data (Unavailable),,
+import-duty-waiver-idw-database,Unavailable,no data (Unavailable),,
+international-symposium-on-innovative-tools-in-social-investment--invitation-list,Unavailable,no data (Unavailable),,
+flood-risk-for-extreme-events-free-the-flood-action-team-float-project-aerial-images-correspond1,Unavailable,no data (Unavailable),,
+shelf-sea-biogeochemistry-celtic-deep-2-smartbuoy,Unavailable,no data (Unavailable),,
+local-authority-spending-over-500-chorley,Unavailable,no data (Unavailable),,
+agricultural-land-classification-detailed-post1988-survey-alcr065971,Unavailable,no data (Unavailable),,
+thurrock-shlaa-sites,Unavailable,no data (Unavailable),,
+march-2022-north-coast-post-storm-survey-digital-terrain-model2,Unavailable,no data (Unavailable),,
+1999-bp-exploration-lomond-debris-clearance-survey-bgs-reference-number-bp99ss0008,Unavailable,no data (Unavailable),,
+special-protection-areas-time-series,Unavailable,no data (Unavailable),,
+agricultural-land-classification-detailed-post-1988-survey-alcc01596d1,Unavailable,no data (Unavailable),,
+water-body-status-classification-wye-mc,Unavailable,no data (Unavailable),,
+local-enterprise-partnerships-overlapping-parts-april-2017-full-extent-boundaries-in-england-v2,Unavailable,no data (Unavailable),,
+air-quality-monitors3,Unavailable,no data (Unavailable),,
+middle-layer-super-output-areas-december-2011-full-extent-boundaries-in-england-and-wales7,Unavailable,no data (Unavailable),,
+corporate-fraud-data2,Unavailable,no data (Unavailable),,
+survey-gebl-m-1935-part-of-cefas-historic-surveys1,Unavailable,no data (Unavailable),,
+conservation-areas45,Unavailable,no data (Unavailable),,
