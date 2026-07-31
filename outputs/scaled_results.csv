@@ -1,0 +1,401 @@
+id,class,reason,formats
+polling-places-scotland,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcw01795,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+2012-scottish-natural-heritage-snh-biological-analyses-of-marine-scotland-science-mss-loch-kish,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+soil-respired-radiocarbon-as-co2-and-ch4-from-peatland-plateaus-and-thawing-peatland-plateaus-a,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+division_20,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+countries-december-2016-ultra-generalised-clipped-boundaries-in-great-britain3,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,KML,ZIP"
+community-grants-2019-to-20202,Not at all,GIS layer opened but empty (12 features),"ArcGIS GeoServices REST API,CSV,GeoJSON,HTML,KML,ZIP"
+at-sea-densities-of-cormorant-in-the-breeding-season,Direct,"native geometry: 22719 features ['Point'], CRS EPSG:27700",ZIP
+small-pelagic-fish-sampling-programme-2017-18-fisheries-science-partnership,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post1988-survey-alcr115941,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+raw-sidescan-sonar-data-from-submarine-structures-in-the-mid-irish-sea-area-of-search,Unavailable,"skipped_large (7,873,549,872 bytes)",ZIP
+soil-metals-data-2007-countryside-survey,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+nhs-kent-and-medway-ccg-expenditure-for-november-2020,Unavailable,"retrieval failed (dead link, timeout, or refused)",.xls
+agricultural-land-classification-detailed-post1988-survey-alcl126921,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+ons-uprn-directory-november-20182,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+kpi-phof44a,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+2016-nexen-petroleum-uk-ltd-glengorm-site-survey-site-survey-decc-reference-number-gs-373,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+2014-total-ep-uk-ltd-ukcs-29-4b-dover-rig-site-survey-exploration-drilling-survey-decc-refe-102,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr028971,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+code-history-database-july-2024-for-the-uk,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+contracts-finder-notices-03-2016,Indirect,UK postcode in 'releases/0/buyer/address/postalCode' (geocode via NSPL),"CSV,HTML"
+millbank1,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,Esri REST,GeoJSON,KML,ZIP"
+osni-open-data-50k-admin-boundaries-townlands,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,JSON,KML,WMS,ZIP"
+2013-natural-england-ne-tweed-estuary-sac-biotope-survey,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+ni-water-s-annual-information-return-submission-to-niaur-regarding-water-delivered,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+cco-south-west-swath-bathymetry-2015,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+schools-national-curriculum-assessments-at-key-stage-2-2014-revised2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+processed-backscatter-data-from-haig-fras,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+rural-urban-classification-2011-map-of-the-lsoas-in-the-west-midlands-region6,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+nhs_immunisation_statistics,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+kpi-mipack2,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+combined-authorities-december-2021-names-and-codes-in-en-v2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+listed-buildings14,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+ons-uprn-directory-august-2021,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+drug_misuse_declared_england_and_wales,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+town-centres-and-local-centres,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+waverney-district-council-average-salary,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+1999-bp-exploration-lomond-debris-clearance-survey-bgs-reference-number-bp99ss0008,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+spri_water,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+thurrock-shlaa-sites,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+boundary-line5,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,HTML,JSON,KML,SHP"
+roe-network-contribution5,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,GeoJSON,HTML,JSON,KML,SHP"
+kpi-pvp13,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+gifts-and-hospitality-register1,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Recipient Name', 'Position Title', 'Grade', 'Declaration Date ', 'Detail of Gift_Hospitality', 'Value', 'Action Taken']",CSV
+driving-data-for-the-period-2000-2025-for-running-the-jules-land-surface-model-over-kenya,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+birth-registrations-by-month-since-january-2009-to-november-2011,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Government Regions', 'Breed Type', 'Sex', 'January', 'Unnamed: 4', 'Unnamed: 5', 'February', 'Unnamed: 7', 'Unnamed: 8', 'March', 'Unnamed: 10', 'Unnamed: 11', 'April', 'Unnamed: 13', 'Unnamed: 14', 'May', 'Unnamed: 16', 'Unnamed: 17', 'June', 'Unnamed: 19', 'Unnamed: 20', 'July', 'Unnamed: 22', 'Unnamed: 23', 'August', 'Unnamed: 25', 'Unnamed: 26', 'September', 'Unnamed: 28', 'Unnamed: 29', 'October', 'Unnamed: 31', 'Unnamed: 32', 'November', 'Unnamed: 34', 'Unnamed: 35', 'December', 'Unnamed: 37', 'Unnamed: 38', 'Totals to Date', 'Unnamed: 40', 'Unnamed: 41']",CSV
+clip-vanuatu-microplastics-in-water-20182019,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+statutory-safeguarding-zones3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","(none),WMS"
+gems-species-point-dataset,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr11195,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr021941,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+housing-land-sites-dundee,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr052931,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+habitat-point-records-from-1994-mncr-north-uist-benbecula-and-south-uist-lagoon-survey,Direct,"coordinate columns Latitude/Longitude, geographic lat/long",(none)
+vegetation-surveys-of-coastal-shingle-in-great-britain,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+government-secure-intranet-gsi-personal-commitment-statements-pcs_1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+osni-open-data-50k-transport-transport-points5,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,JSON,KML,SHP"
+departmental-contacts,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+tooth-extractions-due-to-decay-for-children-admitted-as-inpatients-to-hospital-aged-10-years-an,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,XLS"
+31st-supplementary-round-blocks-offered4,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","ArcGIS GeoServices REST API,HTML"
+settlement-boundaries5,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","(none),WMS"
+local-authority-spending-over-500-chorley,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+natural-neighbourhoods,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",application/x-info
+allotments59,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","WFS,WMS"
+house_price_index_guidance,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+agricultural-land-classification-detailed-post-1988-survey-alcl043921,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+ni-078-reduction-in-number-of-schools-fewer-than-30-percent-a-star-c-grades-at-gcse,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",XLS
+enrolments_at_grant-aided_primary_and_post-primary_schools-basic_statistics,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+ukcs-offshore-energy-lease-agreements,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+peterborough-city-council-social-and-affordable-housing-allocations-by-nationality,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML"
+parkingzonesbhcc,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+ydnpa-tree-preservation-orders,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",ArcGIS Online
+water-body-rnags-witham,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+hambleton-brownfieldregister-2017-12-21-rev1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",URL
+number-of-confirmed-cases-of-fse-in-domestic-cats-by-year-reported,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Year Reported', 'No. of cases']",CSV
+cco-north-east-ortho-rectified-2012,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+rv-cirolana-06-1994-high-resolution-conductivity-temperature-depth-ctd-data,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcc045971,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+abundance-of-carabid-ground-beetles-from-pitfall-trapping-on-farmland-sites-in-oxfordshire-2022,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+pupil_attainment_by_ethnic_group_-_gcse_average_points_score,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+connectivity-matrices-for-seven-benthic-species,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+supplier-database_1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+empvacdea,Indirect,GSS/ONS area code in 'DEA2014' (join to boundary file),"CSV,XLSX,json1.0,json2.0"
+agricultural-land-classification-detailed-post-1988-survey-alcl053913,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+warrington-borough-council-expenditure-over-500,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML"
+contracts-finder-notices-03-20224,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+water-framework-directive-2nd-cycle-interim-status2,Direct,"native geometry: 496 features ['MultiPolygon', 'Polygon'], CRS EPSG:29902","CSV,GeoJSON,HTML,JSON,KML,SHP"
+agricultural-land-classification-detailed-post-1988-survey-alcr097931,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+housing-number-of-lettings1,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","https://www.iana.org/assignments/media-types/application/json,https://www.iana.org/assignments/media-types/application/ld+json,https://www.iana.org/assignments/media-types/application/parquet,https://www.iana.org/assignments/media-types/application/rdf+xml,https://www.iana.org/assignments/media-types/application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,https://www.iana.org/assignments/media-types/text/csv,https://www.iana.org/assignments/media-types/text/n3,https://www.iana.org/assignments/media-types/text/turtle"
+driving-standards-agency-archive,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+local-air-quality-monitoring-stations3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",WMS
+pla-udp-special-landscape-character,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+ukme-waf50845,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+health-inequalities-appendix-1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+bristol-city-council-tenders-over-5000,Direct,"OS National Grid Reference in 'project_ref_no' (alphanumeric, needs conversion)",".csv,weblink"
+high-temperature-and-acoustic-emissions-experimental-data-on-comiso-limestone-ragusa-formation-,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+habitat-point-records-from-1985-university-of-bristol-upper-severn-estuary-survey,Direct,"coordinate columns Latitude/Longitude, geographic lat/long",CSV
+child_tax_credit_and_working_tax_credit_statistics_finalised_award,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+qf7-expenditure-over-25k-august-24,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",CSV
+department-of-health-permanent-secretaries-meetings-with-external-organisations-including-meeti,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+rural-urban-classification-2011-map-of-the-msoas-in-the-south-east-region6,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+register-of-private-water-supplies-in-northern-ireland-07-10-2020,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,GeoJSON,JSON,KML,SHP"
+priority-habitats-heathland,Direct,"native geometry: 18 features ['Polygon'], CRS EPSG:4326","CSV,GeoJSON,HTML,JSON,KML,SHP"
+agricultural-land-classification-detailed-post-1988-survey-alcc070891,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+outbreak-database-for-travel-associated-infections,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+plant-and-soil-animal-diversity-measurements-from-a-disturbance-and-nitrogen-addition-experimen1,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+building-standards-unofficial-scotland,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+national-statistics-uprn-lookup-may-2023-user-guide,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+september-2022-north-coast-post-storm-recovery-survey-orthophotography-natural-colour2,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","HTML,JSON"
+countries-december-2016-names-and-codes-in-the-uk,Not at all,GIS layer opened but empty (7 features),"ArcGIS GeoServices REST API,CSV,GeoJSON,HTML,KML,ZIP"
+british-geological-survey-bgs-geophysical-and-sampling-survey-1970-vv-8-sea-of-hebrides-09-1970,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+local-enterprise-partnerships-non-overlapping-parts-april-2017-ultra-generalised-clipped-bounda3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+housing-commitments-in-cambridgeshire-31-03-20161,Indirect,GSS/ONS area code in 'Code' (join to boundary file),"CSV,XLSX"
+devon-and-dorset-map-of-zostera-beds,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,WMS"
+polygon-inventory-of-12920-asia-summer-monsoon-asm-triggered-landslides-in-nepal-nerc-grant-ne-,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+resolving-workplace-disputes-consultation-impact-assessment,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",CSV
+ni-199-children-and-young-peoples-satisfaction-with-parks-and-play-areas,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","HTML,XLS"
+collections-of-physical-samples-of-otoliths-and-scales-hard-structures-used-for-age-determinati1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+register-of-private-water-supplies-in-northern-ireland-31-12-2023,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,GeoJSON,JSON,KML,SHP"
+flood-risk-for-extreme-events-free-the-flood-action-team-float-project-aerial-images-correspond1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+unmanned-aerial-vehicle-images-of-drought-stressed-european-beech-forests-in-the-rhn-biosp-2020,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+student_loans_for_higher_education_in_scotland_financial_year_2008-09_provisional,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+survey-amar-2-05-part-of-solent-bass-pre-recruit-survey-fss-solent,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcb01595,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+conservation-areas55,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+twbc-local-plan-2006-highway-improvement-scheme-tp1013,Direct,"native geometry: 1 features ['LineString'], CRS EPSG:4326","ArcGIS GeoServices REST API,CSV,GeoJSON,HTML,KML,ZIP"
+2016-talisman-sinopec-energy-uk-ltd-montrose-ju-foundation-assessment-habitat-survey-site-s-497,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+thurrock-control-noise-receptors,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+financial-transactions-data-lambeth-pct,Unavailable,"retrieval failed (dead link, timeout, or refused)",CSV
+international-territorial-level-1-january-2025-boundaries-uk-buc,Direct,"native geometry: 12 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+derbyshire-dales-ec2-employment-sites,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","WFS,WMS"
+agricultural-land-classification-detailed-post-1988-survey-alcc01596d1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+citizenship_survey-race_religion_and_equalities_topic_report,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+northern-ireland-groundwater-bodies13,Direct,"native geometry: 89 features ['MultiPolygon', 'Polygon'], CRS EPSG:4326","CSV,GeoJSON,HTML,JSON,KML,SHP"
+wfd-water-framework-directive-cycle-2-river-outfalls-to-transitional-and-coastal-waters,Not at all,no coordinate columns and no recognised location code (strict); columns=['WFD (Water Framework Directive) Cycle 2 River outfalls to transitional and coastal waters'],XLSX
+scottish-government-marine-inspire-view-service-wms,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",WMS
+financial-transactions-data-coventrypct,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+class_sizes_by_key_stage_ks_of_pupils,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",SHTML
+ps-sd-hbsmrareasofspecialarchaeologicalpotentialnowdedesignated-point-current1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+microbial-dna-extraction-and-pcr-from-core-samples-ssk105556-and-ssk105560-from-ukgeos-glasgow-,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+infaunal-taxonomic-abundance-and-biomass-analysis-data-from-south-east-fladen,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Unnamed: 0', 'Unnamed: 1', 'SEGT58', 'SEGT57', 'SEGT55', 'SEGT53', 'SEGT51', 'SEGT52', 'SEGT1', 'SEGT3', 'SEGT6', 'SEGT9', 'SEGT13', 'SEGT62', 'SEGT63', 'SEGT66', 'SEGT23', 'SEGT19', 'SEGT16', 'SEGT12', 'SEGT8', 'SEGT5', 'SEGT2', 'SEGT54', 'SEGT56', 'SEGT4', 'SEGT7', 'SEGT11', 'SEGT 15', 'SEGT18', 'SEGT22', 'SEGT26', 'SEGT29', 'SEGT69', 'SEGT71', 'SEGT68', 'SEGT28', 'SEGT25', 'SEGT21', 'SEGT17', 'SEGT14', 'SEGT10', 'SEGT59', 'SEGT61', 'SEGT64', 'SEGT65', 'SEGT20', 'SEGT24', 'SEGT27', 'SEGT67', 'SEGT70']",(none)
+wycombe-spend-data-over-250,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+postcode-to-oa-2011-to-lsoa-to-msoa-to-lad-with-2011-classifications-november-2019-best-fit-loo,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+local-authority-land-and-assets-for-hambleton-district-council,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+babergh-district-council-headcount-turnover,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+department-for-chlidren-education-lifelong-learning-and-skills-december-2022-names-and-codes-in,Not at all,GIS layer opened but empty (4 features),"ArcGIS GeoServices REST API,CSV,GeoJSON,HTML,KML,ZIP"
+at-sea-densities-of-gannet-in-the-non-breeding-season,Direct,"native geometry: 21999 features ['Point'], CRS EPSG:27700",ZIP
+countryside-survey-1984-estimates-of-linear-feature-lengths-in-great-britain,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+southern-north-sea-plankton-survey-rv-sir-lancelot-11-60,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+ni-water-sewerage-explanatory-factors-sludge-treatment-and-disposal-information-2019-2020,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+neoproterozoic-carbonate-geochemistry-data-svalbard-and-scotland-nerc-grant-ne-h004963-1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+defibrillators-in-perth-kinross,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+special-areas-of-conservation-sac-interest-feature-details,Direct,"coordinate columns NORTHING/EASTING, projected values (outside lat/long range, CRS needed)",CSV
+oga-offshore-fielddets-etrs89,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,Esri REST,GeoJSON,KML,WFS,WMS,ZIP"
+laboratory-test-figures-statutory-exotic-viruses-small-ruminants-2013,Direct,"OS National Grid Reference in 'Test Code' (alphanumeric, needs conversion)",CSV
+ofwat-board-and-senior-management-expenses,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)",".xlsx,CSV,PDF,XLSX"
+intelligence-unit-briefings-20111,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+hampshire-county-council-councillor-gifts-and-hospitality,Unavailable,"retrieval failed (dead link, timeout, or refused)",XLS
+collapsible-deposits-dataset-5km-hex-grid-version-8,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+assembly-member-register-of-interests1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+model-based-unemployment-estimates1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+maritime-and-coastguard-agency-mca-civil-hydrography-programme-2023-backscatter-and-sampling-da,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr007961,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+spend-over-25000-in-frimley-park-hospital-nhs-foundation-trust,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",CSV
+achievement_and_attainment_tables_for_gce-vce-applied_a-as_and_equivalent_results_in_england,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,SHTML"
+water-body-rnags-south-east-valleys,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr997911,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+bgs-thematic-mapping,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+personal_social_services_adult_social_care_survey_england,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML,XLS,ZIP"
+bracknell-forest-flood-asset-register-lines,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",arcgis geoservices rest api
+survey-slan-9-1953-part-of-cefas-historic-surveys,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+regional-gravity-surveys-of-onshore-and-nearshore-united-kingdom,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+kpi-phof91,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+organogram-leasehold-advisory-service,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Parent Department', 'Organisation', 'Unit', 'Reporting Senior Post', 'Grade', 'Payscale Minimum (£)', 'Payscale Maximum (£)', 'Generic Job Title', 'Number of Posts in FTE', 'Professional/Occupational Group']","CSV,RDF"
+agricultural-land-classification-detailed-post-1988-survey-alcb09498,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+http-www-miltonkeynesccg-nhs-uk-modules-downloads-download-php-file-name-2159,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+hs2-general-vesting-declarations,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+organogram-health-education-england,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Parent Department', 'Organisation', 'Unit', 'Reporting Senior Post', 'Grade', 'Payscale Minimum (£)', 'Payscale Maximum (£)', 'Generic Job Title', 'Number of Posts in FTE', 'Professional/Occupational Group']",CSV
+local-resilience-forums-december-2017-boundaries-ew-buc,Direct,"native geometry: 42 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+national-parks-december-2016-map-in-great-britain2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+crop-map-of-england-crome-2022,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Land Cover Description', 'LUCODE', 'Land Use Description']","(none),PDF,XLSX"
+ni-108c-key-stage-4-attainment-for-black-and-minority-ethnic-groups,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",XLS
+water-body-rnags-rother,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+2004-petro-canada-ukcs-block-21-23-gladstone-exploration-well-21-23b-a-site-survey-bgs-referenc,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+regional-climate-values-for-sunshine,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+scrap-metal-dealers2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcw05593,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+regions-december-2020-boundaries-en-bgc,Direct,"native geometry: 9 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","(none),ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+wyre-council-llpg,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+naturescot-landscape-wms,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","(none),WMS"
+species-point-records-from-1989-91-biomor-southern-irish-sea-sublittoral-survey,Direct,"coordinate columns Latitude/Longitude, geographic lat/long",CSV
+department_of_finance_and_personnel_northern_ireland_customer_survey_,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+sub-bottom-profiler-processed-data-from-anton-dohrn-and-east-rockall-bank,Unavailable,"skipped_large (2,362,440,727 bytes)",ZIP
+population_estimates_for_scotland,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+gift-recieved-2009-10,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",CSV
+agricultural-land-classification-detailed-post-1988-survey-alcw01995,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+entry-level-agri-environment-scheme-els-pilot-2003,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+land-cover-map-2007-v1-2-25m-raster-gb-web-map-service,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",WMS
+bona-vacantia-estates-advertisements,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+local_authority_benefit_expenditure,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+1981-census--100-all-residents,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+seabed-video-habitat-analysis-from-solan-bank-reef,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Video Section / Sample Ref', 'Station code', 'Method', 'Quality Score', 'Habitat Name: (Max 100 characters). Substrate & Cover\n', 'Habitat Description (Simple): includes zone, substrate, community, depth, litter, trawl marks, physical damage, biotope fit, imagery quality comments. If problems with ID - why?', 'Habitat Description (Full): Additionaly includes details of search features and PMFs', 'Concatenated Search Features and PMFs', 'Date', 'StartTime (hh:mm:ss)', 'EndTime (hh:mm:ss)', 'Duration (hh:mm:ss)', 'Start - Eastings', 'Start - Northings', 'End - Eastings', 'End - Northings', 'Start Lat Dec', 'Start Long Dec', 'Start - Latitude', 'Start - Longitude', 'End Lat Dec', 'End Long Dec', 'End - Latitude', 'End - Longitude', 'Habitat / Subection Length (m)', 'Habitat / Subsection Area (m2)', 'SoL (Depth)', 'EoL  (Depth)', 'Bedrock', 'Boulders_over1024mm', 'Boulders_512to1024mm ', 'Boulders_256to512mm ', 'Cobbles_64to256mm', 'Pebbles_16to64mm', 'Shells_Empty ', 'Gravel_Stone_4to16mm', 'Gravel_Shell_4to16mm', 'Sand', 'Sand_Coarse_1to4mm', 'Sand_Medium_0_25to1mm ', 'Sand_Fine_0_063to0_25mm', 'Mud_lessthan0_063mm', 'Total %', 'Total Sediments', 'Total Rock', 'Evidence of Human Impact', 'Annex 1 Reef', 'Reef Elevation', 'Frag Spong Antho Habitat', 'PMF Seabed Habitats', 'PMF Mobile Species', 'PMF Limited Mobility Species', 'Biotope Changed Following QA', 'OLD MNCR code', 'OLD Classification\n(Exact copy of MNCR descriptor)', 'MNCR code', 'Classification\n(Exact copy of MNCR descriptor)', 'Biotope Confidence', '2nd MNCR code', '2nd Classification\n(Exact copy of MNCR descriptor)', '2nd Biotope Confidence', 'DeterminedBy', 'Visual quality of sample']",XLSX
+wfd-river-and-lake-monitoring-sites-2nd-cycle12,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,GDB,GPKG,GeoJSON,HTML,JSON,KML,SHP,TXT,XLS"
+scottish-parliamentary-regions-december-2024-names-and-codes-in-sc,Not at all,GIS layer opened but empty (8 features),"ArcGIS GeoServices REST API,CSV,GeoJSON,HTML,KML,ZIP"
+defra-resource-capital-budget,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","CSV,PDF,XLS,XLSX"
+middle-layer-super-output-areas-december-2011-full-extent-boundaries-in-england-and-wales7,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,KML,ZIP"
+standards-for-england-supplier-expenditure,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",CSV
+camden-localities-profile-south-locality,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+mmo1037-marine-character-areas,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr176941,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+wells-and-springs-on-anglesey,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+period_and_cohort_life_expectancy_tables,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+eu-project-weburn-iea-international-energy-agency-weyburn-co2-monitoring-and-storage-project,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+united-kingdom-fish-landings-by-ices-rectangle-2015,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+polling-districts13,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+m-microti-spoligotype-patterns-recovered-in-gb,Direct,"OS National Grid Reference in 'Spoligotype Patterns M. microti' (alphanumeric, needs conversion)",CSV
+other-soil-pit-analyses,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+cco-south-west-swath-bathymetry-2022,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+hmrc-senior-officials-meetings-data,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Senior Official (SCS2 and above)', 'Date', 'Person or organisation that meeting was with', 'Purpose of meeting']",".csv,CSV"
+station-usage,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+bridges-tunnels-road-barriers-height-restrictions1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+net-direct-sales-milk-quota-by-country-and-holding-size-1996-to-1997,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Unnamed: 0', 'England', 'Unnamed: 2', 'Wales', 'Unnamed: 4', 'Scotland', 'Unnamed: 6', 'Northern Ireland', 'Unnamed: 8', 'Total', 'Unnamed: 10']",CSV
+survey-clio-21-1961-part-of-cefas-historic-surveys,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+national-records-of-scotland-scottish-postcode-directory-feature-download-service-wfs,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+03x-aug-18-over-25k-expenditure,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+organogram-uk-border-agency,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Parent Department', 'Organisation', 'Unit', 'Reporting Senior Post', 'Grade', 'Payscale Minimum (£)', 'Payscale Maximum (£)', 'Generic Job Title', 'Number of Posts in FTE', 'Professional/Occupational Group']","CSV,HTML,PPT"
+flood-risk-assessment-wales-fraw2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+marital-and-civil-partnership-status-plymouth,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Unnamed: 0', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Plymouth', 'South West', 'England']",CSV
+2010-finance-survey-of-mid-cap-businesses,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",XLS
+agricultural-land-classification-detailed-post-1988-survey-alcw02390,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+hartlepool-borough-council,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+winter-fuel-enquiry-service,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+ukgeos-cheshire-electrical-resistivity-tomography-ert-data-feb-2025,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+title-descriptor-dataset,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+fault-or-fracture-trace1,Direct,"native geometry: 746 features ['LineString', 'MultiLineString'], CRS EPSG:29902","CSV,GeoJSON,HTML,JSON,KML,SHP"
+councillors-details,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcb0293,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+counties-and-unitary-authorities-april-2019-boundaries-uk-bgc1,Direct,"native geometry: 216 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+wildlife-sites,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",WMS
+northern_ireland_health_social_care_inequalities_monitoring_system-an_equality_analysis_of_mortality,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+agricultural-land-classification-detailed-post-1988-survey-alcl04296,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post1988-survey-alcl11092b1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+shelf-sea-biogeochemistry-celtic-deep-2-smartbuoy,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+marine-accident-investigation-branch-ship-database,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+tree-preservation-orders108,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+agricultural-land-classification-detailed-post-1988-survey-alcc042901,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+st-albans-city-and-district-council-section-106-agreements2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+national-statistics-uprn-lookup-august-20171,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+strategic-housing-land-availability-assessment,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+alternaria-on-sweet-potato,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+an-improved-boron-isotope-ph-proxy-calibration-for-the-deep-sea-coral-desmophyllum-dianthus-thr,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+public_service_productivity,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+long-term_monitoring_of_health_inequalities,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+nhs_workforce_statistics,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML"
+british-geological-survey-bgs-geophysical-survey-1981-3-southern-north-sea-30-05-1981-t-07-1981,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+department-for-environment-food-and-rural-affairs-defra-customer-contact-unit-ccu-correspondenc,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+national-marine-monitoring-programme-cruises-rv-cirolana-05-1997-station-data1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+westminster-parliamentary-constituencies-december-2015-super-generalised-clipped-boundaries-in-6,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,KML,ZIP"
+osni-open-data-largescale-boundaries-townlands1,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,JSON,KML,WMS,ZIP"
+kpi-rm91,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+civil_parking_enforcement_statistics,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+net-additional-dwellings-by-district-england,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,SPARQL"
+spend-over-25000,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+seven-day-services-indicators-emergency-readmissions-within-7-days-of-discharge,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML,PDF"
+rhondda-cynon-taf-tree-preservation-orders,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+cemeteries-and-churchyards,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","WFS,WMS"
+saved-local-plan-policy-d19-civic-open-spaces,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","(none),HTML,WMS"
+fgs-smf-low-impact-silvicultural-systems-liss,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+integrated-care-boards-july-2022-boundaries-en-bgc,Direct,"native geometry: 42 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+qualifications-obtained-by-and-examination-results-for-the-academic-year-2002-03,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML"
+historic-waste-and-industry,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","WFS,WMS"
+land-values,Indirect,GSS/ONS area code in 'Region code' (join to boundary file),"CSV,XLS"
+mq5-investment_by_insurance_companies_pension_funds_and_trusts,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+liverpool-electoral-ward-boundaries,Direct,"native geometry: 64 features ['Polygon'], CRS EPSG:27700",shp / zip
+air-quality-monitors3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+cover-of-land-cover-map-2007-broad-habitat-classes-in-the-upstream-catchment-of-the-20-wessex-c,Direct,"coordinate columns NORTHING/EASTING, projected values (outside lat/long range, CRS needed)","CSV,ZIP"
+commuting-patterns,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+agricultural-land-classification-detailed-post-1988-survey-alcb10793,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+geographic_patterns_of_cancer_survival_in_england,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+2011_census_,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+ons-postcode-directory-may-2019-user-guide1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+ni-121a-mortality-from-all-circulatory-diseases-at-ages-under-75-female,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",XLS
+consolidated-laeq-16h,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,HTML,JSON,KML,SHP"
+ons-postcode-directory-may-2024-for-the-uk,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+combined-authorities-december-2019-boundaries-en-bfc1,Direct,"native geometry: 10 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+2000-conocophillips-ukcs-block-15-29b-proposed-callinish-drill-centre-location-site-survey-bgs-,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcc064951,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+rv-corystes-11b-1997-low-resolution-conductivity-temperature-depth-ctd-data1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+phytoplankton-abundance-data-from-pelagic-surveys-in-the-celtic-seas-and-english-channel-f-2023,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcb03592,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+conservation-areas45,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",WMS
+agricultural-land-classification-detailed-post-1988-survey-alcc026911,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+2016-based-population-projections,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+water-body-measures-wyre,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+forestry-statistics-2016-international-forestry,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),XLS"
+agricultural-land-classification-detailed-post-1988-survey-alcc062951,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+monitoring-of-pesticides-and-trace-organics-in-water-1992-20081,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+corporate-fraud-data2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+drug_use_in_ireland_and_northern_ireland_drug_prevalence_survey-cannabis_results,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+q-61,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+march-2022-north-coast-post-storm-survey-digital-surface-model1,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","HTML,JSON"
+clinical-commissioning-groups-april-2021-boundaries-en-buc,Direct,"native geometry: 106 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","(none),ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+nesbrec-integrated-habitat-system-survey-2004-2007,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+approved-venues-for-civil-ceremonies-in-causeway-coast-and-glens-borough-council-20161,Direct,"native geometry: 34 features ['Point'], CRS EPSG:4326","CSV,GeoJSON,HTML,JSON,KML,SHP"
+seats,Direct,"native geometry: 1166 features ['Point'], CRS EPSG:4326","GeoJSON,KML"
+workforce-management-information-ministry-of-defence-january-to-december-2016,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Organisation Name', 'Organisation Type', 'Main, parent or sponsoring department', 'Payroll staff AO/AA Headcount', 'Payroll staff AO/AA Full-time Equivalent', 'Payroll staff EO Headcount', 'Payroll staff EO Full-time Equivalent', 'Payroll staff SEO/HEO Headcount', 'Payroll staff SEO/HEO Full-time Equivalent', 'Payroll staff Grade 6/7 Headcount', 'Payroll staff Grade 6/7 Full-time Equivalent', 'Payroll staff SCS Headcount', 'Payroll staff SCS Full-time Equivalent', 'Payroll staff Other, unknown or unspecified Headcount', 'Payroll staff Other, unknown or unspecified Full-time Equivalent', 'Payroll staff Total Employees Headcount', 'Payroll staff Total Employees Full-time Equivalent', 'Non-payroll Staff Agency staff (clerical/admin) Headcount', 'Non-payroll Staff Agency staff (clerical/admin) Full-time Equivalent', 'Non-payroll Staff Intermin Managers Headcount', 'Non-payroll Staff Interim Managers Full-time Equivalent', 'Non-payroll Staff Specialist Contractors Headcount', 'Non-payroll Staff Specialist Contractors Full-time Equivalent', 'Non-payroll Staff Consultants/Consultancy Headcount', 'Non-payroll Staff Consultants/Consultancy Full-time Equivalent', 'Non-payroll Staff Total Employees Headcount', 'Non-payroll Staff Total Employees Full-time Equivalent', 'Grand Total (workforce numbers) Headcount', 'Grand Total (workforce numbers) Full-time Equivalent', 'Payroll Staff Costs Salary', 'Payroll Staff Costs Allowances', 'Payroll Staff Costs Non-consolidated performance payments', 'Payroll Staff Costs Overtime', 'Payroll Staff Costs Employer pension contributions', 'Payroll Staff Costs Employer national insurance contributions', 'Payroll Staff Costs Total paybill for payroll staff', 'Non-payroll Staff Total cost of contingent labour: agency (clerical and admin) staff, interim managers and specialist contractors', 'Non-payroll Staff Total cost of consultants/consultancy', 'Non-payroll Staff Total non-payroll (CCL) staff costs', 'Grand Total paybill/staffing (payroll and non-payroll) costs', 'Comments']","CSV,HTML"
+north-lincolnshire-council-local-flood-risk-management-strategy-significant-infrastructure-link,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+nsta-and-lloyds-register-mid-north-sea-high-and-forth-approaches-regional-geological-maps-arcgi5,Unavailable,"skipped_large (1,455,466,988 bytes)","ArcGIS GeoServices REST API,HTML"
+london-nhs-accident-emergency-dept-performance-report,Unavailable,"retrieval failed (dead link, timeout, or refused)",XLS
+counties-december-2015-super-generalised-clipped-boundaries-in-england5,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,KML,ZIP"
+survey-gebl-s-1929-part-of-cefas-historic-surveys1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+london-plan-2015-maps-and-figures1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+topsoil-physico-chemical-properties-from-the-ukceh-countryside-survey-great-britain-2021,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+jobcentre_plus_pathways_to_work_official_statistics,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+cco-anglia-waves-2016,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+agricultural-land-classification-detailed-post-1988-survey-alcr033891,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr055931,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+public-relations-and-affilliations-manag,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+laboratory-tests-small-ruminant-samples-2007,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Year Test Approved', 'Species Class', 'Species', 'Test Code', 'Test Description', 'No. Tests']",CSV
+habitat-point-records-from-1980-brathay-exploration-group-foula-littoral-survey,Direct,"coordinate columns Latitude/Longitude, geographic lat/long",CSV
+kpi-sla13b,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+kpi-ascof3a,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+local-planning-authority-to-local-authority-district-april-2021-lookup-in-the-uk,Not at all,GIS layer opened but empty (457 features),"ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+water-body-status-classification-wye-mc,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+september-2022-north-coast-post-storm-recovery-survey-lidar-point-cloud1,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","HTML,JSON"
+agricultural-land-classification-detailed-post-1988-survey-alcb00489e,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+quest-quaternary-marine-isotope-and-glacial-cycle-model-data-150000-years-ago-to-present1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+property-ownership5,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+presentation-of-residents-survey-results-to-rcp-scrutiny-committee-february-2013,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+agricultural-land-classification-detailed-post1988-survey-alcr070961,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcb05397,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+investment-in-start-up-and-scale-up-in-tech-sector1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+sentinel-stroke-national-audit-programme-clinical-results-17-18,Unavailable,"retrieval failed (dead link, timeout, or refused)",".pdf,.xlsx"
+geostat-grid-december-2011-boundaries5,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,KML,ZIP"
+tfgm-pay-multiple,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Organisation Name', 'Effective Date', 'PayMultiple Factor', 'Renumeration Value', 'Ratio']","CSV,HTML"
+water-body-rnags-wey-and-tributaries,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr276941,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+covid-infection-survey-october-2020-to-country-lookup-for-the-uk,Not at all,GIS layer opened but empty (133 features),"ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+cco-east-riding-waves-2014,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+cco-anglia-topographic-2014,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+natural-resources-wales-nrw-forest-ownership1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+lincolnshire-showground,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",WMS
+at-sea-densities-of-shag-in-the-breeding-season,Direct,"native geometry: 22719 features ['Point'], CRS EPSG:27700",ZIP
+kpi-phof39,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+carlingford-and-newry-network-contribution21,Unavailable,"skipped_large (270,228,172 bytes)","CSV,GeoJSON,HTML,JSON,KML,SHP"
+drug_use_in_ireland_and_northern_ireland-drug_prevalence_survey-polydrug_use_results,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+local-enterprise-partnerships-overlapping-parts-april-2017-full-extent-boundaries-in-england-v2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+credit-card-charge-backs,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+wfd-cycle-1-ecological-element-classification-confidence-and-certainty,Not at all,no coordinate columns and no recognised location code (strict); columns=['WFD Surface Water Bodies in England: Ecological Element Classification Confidence and Certainty  - Cycle 1'],XLSX
+agricultural-land-classification-detailed-post-1988-survey-alcl01390,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+legal-abortion-rates1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+total_migration_to_or_from_an_area,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+water-body-rnags-thames-and-south-chilterns,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+warwickshire-pupils-by-ethnic-groups,Unavailable,"retrieval failed (dead link, timeout, or refused)",CSV
+ni_018_adult_re-offending_rates_for_those_under_probation_supervision,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",XLS
+agricultural-land-classification-detailed-post1988-survey-alcr065971,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+adults_and_the_public_library_service_in_northern_ireland,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+producers-transferring-wholesale-milk-quota-by-county-2001-to-2002,Not at all,"no coordinate columns and no recognised location code (strict); columns=['Unnamed: 0', 'Unnamed: 1', 'Transfers In', 'Unnamed: 3', 'Transfers Out', 'Unnamed: 5', 'Unnamed: 6']",CSV
+newcastle-city-council-planning-applications,Unavailable,"retrieval failed (dead link, timeout, or refused)",CSV
+uk-public-procurement-notices-july-2024,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","application/zip, application/octet-stream, application/x-zip-compressed, multipart/x-zip"
+2006-talisman-sinopec-energy-uk-ltd-ukcs-block-15-23-route-survey-bgs-reference-number-tb06ss00,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+agricultural-land-classification-detailed-post-1988-survey-alcr025921,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+species-point-records-from-1994-mncr-ardnamurchan-peninsula-sublittoral-survey,Direct,"coordinate columns Latitude/Longitude, geographic lat/long",CSV
+village-greens,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+cool-space-data-20251,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+british-geological-survey-bgs-sampling-survey-1971-sv-9-west-coast-of-scotland-26-jun-1971-1971,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+ite-land-classification-of-great-britain-2007,Not at all,"retrieved but no parseable mappable content (EXCEPTION CASE, review)","(none),ZIP"
+march-2022-north-coast-post-storm-survey-digital-terrain-model2,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","HTML,JSON"
+major-and-trace-element-data-for-glasses-and-melt-inclusions-from-midfell-snaefellsjokull-and-o,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+clinical-commissioning-groups-april-2016-ultra-generalised-clipped-boundaries-in-england5,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,GeoJSON,KML,ZIP"
+water-body-status-objectives-lower-mersey,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+international-symposium-on-innovative-tools-in-social-investment--invitation-list,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+agricultural-land-classification-detailed-post-1988-survey-alcb03393,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+british-geological-survey-bgs-geophysical-survey-1973-7-sw-approaches-06-06-1973-to-24-06-1973,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+housing_and_planning_statistics,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+1968-ap2,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,GeoJSON,HTML,JSON,KML,SHP"
+import-duty-waiver-idw-database,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+department-for-environment-food-and-rural-affairs-defra-mcz-beachy-head-east-benthic-sa-03-2012,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+survey-gebl-m-1935-part-of-cefas-historic-surveys1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+survey-huxl-14-1903-part-of-cefas-historic-surveys,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+local-authority-districts-december-2015-boundaries-gb-bfe,Unavailable,"skipped_large (80,765,838 bytes)","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+effluent_monitoring_sites,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",Atom Feed
+kpi-rm83,Not at all,"no coordinate columns and no recognised location code (strict); columns=['KpiId', 'KpiName', 'Value', 'DataType', 'Period', 'StartDate', 'EndDate', 'CollectionFrequency']",CSV
+road-noise-lnight-england-round-31,Direct,"native geometry: 1099952 features ['MultiPolygon'], CRS EPSG:27700","(none),ZIP"
+sex_and_industry_by_employment_status_and_hours_worked,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+survey-gebl-g-1932-part-of-cefas-historic-surveys,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+ni-175-access-to-services-and-facilities-by-public-transport-walking-and-cycling,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)",XLS
+pupils-with-statements-of-special-educational-needs-sen-borough1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+scottish-index-of-multiple-deprivation-simd-2016,Direct,"native geometry: 6976 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","(none),ZIP"
+marine-environment-monitoring-and-assessment-national-database-merman-contaminants-and-biologic1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+birth-estimates1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+cco-anglia-swath-bathymetry-2017,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+eryri-montane-lake-bryophyte-survey-2024,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+coastal-interbasins12,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,GDB,GPKG,GeoJSON,HTML,JSON,KML,SHP,TXT,XLS"
+agricultural-land-classification-detailed-post-1988-survey-alcb03290,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+nuts-level-1-january-2015-boundaries-ew-bgc,Direct,"native geometry: 10 features ['MultiPolygon', 'Polygon'], CRS EPSG:27700","ArcGIS GeoServices REST API,CSV,GDB,GPKG,GeoJSON,HTML,KML,TXT,XLSX,ZIP"
+skills-tests-development-analysis,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+next-step-national-careers-service-contracts,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",
+agricultural-land-classification-detailed-post-1988-survey-alcb05794,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",(none)
+special-protection-areas-time-series,Unavailable,"skipped_large (267,009,779 bytes)",ZIP

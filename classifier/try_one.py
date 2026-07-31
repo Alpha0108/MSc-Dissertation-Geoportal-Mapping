@@ -60,20 +60,42 @@ MATCH_THRESHOLD = 0.6
 
 
 def ext_of(url):
-    path = url.split("?")[0].lower()
-    for e in GIS_EXT + TABLE_EXT + (".zip",):
+    path = url.split("?")[0].split("#")[0].lower().rstrip("/")
+    for e in GIS_EXT + RASTER_EXT + TABLE_EXT + (".zip",):
         if path.endswith(e):
             return e
     return ""
 
 
+# Preference when a resource declares several formats: GIS < raster < table < zip.
+_EXT_RANK = {e: 0 for e in GIS_EXT}
+_EXT_RANK.update({e: 1 for e in RASTER_EXT})
+_EXT_RANK.update({e: 2 for e in TABLE_EXT})
+_EXT_RANK[".zip"] = 3
+
+
+def _tokens(text):
+    """Split a messy format string into candidate tokens.
+    'shp / zip' -> ['shp','zip']; '.csv,weblink' -> ['csv','weblink']."""
+    return [tok.strip().lstrip(".") for tok in re.split(r"[,/;|\s]+", text.lower()) if tok.strip()]
+
+
 def typed(res):
+    # 1. Most trusted: a real file extension on the URL.
     url_ext = ext_of(res.get("url", ""))
     if url_ext:
         return url_ext, "confirmed"
+
+    # 2. The declared format string, which may be messy or multi-valued.
     decl = (res.get("format") or "").strip().lower()
-    if decl in FORMAT_HINT:
+    if not decl:
+        return "", "none"
+    if decl in FORMAT_HINT:                      # clean whole-string hit
         return FORMAT_HINT[decl], "hint"
+    recognised = [FORMAT_HINT[t] for t in _tokens(decl) if t in FORMAT_HINT]
+    if recognised:                               # messy multi-format string
+        best = min(recognised, key=lambda e: _EXT_RANK.get(e, 9))
+        return best, "hint"
     return "", "none"
 
 
@@ -463,4 +485,5 @@ if __name__ == "__main__":
     # inspect(UK_SHOW, "rail-noise-all-metrics-england-round-4")       # row 17 rail noise (grid via service) -> Unavailable (not CKAN fetchable)
     # inspect(CA_SHOW, "78a497c4-cc30-4ca6-8178-6b2b8c73fe2d")  # row 23 Butternut tree release experiment
     # inspect(CA_SHOW, "0a7619fd-2ffe-44b5-9027-3dfcec0866fd")  # row 24 EnerGuide Rating System Open Data (Natural Resources Canada)
+    inspect(UK_SHOW, "liverpool-electoral-ward-boundaries")
     pass
