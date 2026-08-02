@@ -6,12 +6,17 @@ Registry URLs and field names read from the live layer definitions;
 DCELLS code values confirmed by querying the layer itself
 (W16000001-4). Verified 2 August 2026.
 
-Vintage note: for SPR and DCELLS the ONS serves boundaries for an
-older vintage (2022 and 2016) than the code columns in the audited
-data (SPR24CD, DCELLS22CD); the newer vintages exist only as
-names-and-codes files with no geometry. The GSS code values are
-unchanged across these vintages, so newer codes resolve against the
-older boundary layer. Record this in the method.
+Vintage note: for several geographies the ONS serves boundaries for
+an older vintage than the code columns in the audited data (SPR 2022
+vs SPR24CD, DCELLS 2016 vs DCELLS22CD, Countries 2023 vs CTRY16CD/
+CTRY19CD, Regions 2020). The GSS code values are unchanged across
+these vintages, so the codes resolve against the older boundary
+layer. Record this in the method.
+
+Not covered: NI District Electoral Areas (DEA2014). Not served by
+ONS; OSNI/OpenDataNI hosts them on a separate ArcGIS. Deferred until
+the empvacdea data is inspected: if its DEA2014 column holds names
+rather than GSS codes, it belongs to the place-name route instead.
 """
 import re
 from io import BytesIO
@@ -46,8 +51,22 @@ AREA_CODE_REGISTRY = [
         "code_field": "dcell16cd",
         "name_field": "dcell16nm",
     },
-    # DEA2014 (NI District Electoral Areas): add only if an NI dataset enters
-    # the Indirect pool; may need a NISRA service rather than ONS.
+    {
+        "name": "Country (2023 boundaries)",
+        "pattern": r"^[EWSN]92\d{6}$",
+        "url": ("https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+                "Countries_December_2023_Boundaries_UK_BUC/FeatureServer/0/query"),
+        "code_field": "CTRY23CD",
+        "name_field": "CTRY23NM",
+    },
+    {
+        "name": "Region, England (2020 boundaries)",
+        "pattern": r"^E12\d{6}$",
+        "url": ("https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+                "Regions_Dec_2020_EN_BUC_2022/FeatureServer/0/query"),
+        "code_field": "RGN20CD",
+        "name_field": "RGN20NM",
+    },
 ]
 
 # In-memory cache: one dataset repeats the same handful of codes across
@@ -111,7 +130,8 @@ def resolve_area_code_cached(code):
 
 if __name__ == "__main__":
     # Self-test across all registry entries plus the failure outcomes:
-    # current LAD, SPR, DCELLS, historic LAD (not_in_layer), garbage.
-    for test in ["E07000008", "S17000011", "W16000001", "E07000150", "XX123456"]:
+    # LAD, SPR, DCELLS, Country, Region, historic LAD, garbage.
+    for test in ["E07000008", "S17000011", "W16000001", "E92000001",
+                 "E12000007", "E07000150", "XX123456"]:
         result = resolve_area_code_cached(test)
         print(test, "->", result["status"], result["name"] or "")
