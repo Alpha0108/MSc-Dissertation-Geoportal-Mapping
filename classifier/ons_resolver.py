@@ -2,7 +2,16 @@
 
 Resolves GSS area codes to geometry via the ONS ArcGIS REST API,
 instead of downloading boundary files (which would be brittle).
-Registry URLs retrieved and verified: 2 August 2026.
+Registry URLs and field names read from the live layer definitions;
+DCELLS code values confirmed by querying the layer itself
+(W16000001-4). Verified 2 August 2026.
+
+Vintage note: for SPR and DCELLS the ONS serves boundaries for an
+older vintage (2022 and 2016) than the code columns in the audited
+data (SPR24CD, DCELLS22CD); the newer vintages exist only as
+names-and-codes files with no geometry. The GSS code values are
+unchanged across these vintages, so newer codes resolve against the
+older boundary layer. Record this in the method.
 """
 import re
 from io import BytesIO
@@ -21,8 +30,24 @@ AREA_CODE_REGISTRY = [
         "code_field": "LAD24CD",
         "name_field": "LAD24NM",
     },
-    # To add: SPR24CD (Scottish Parliamentary Regions),
-    # DCELLS22CD (Welsh education regions), DEA2014 (NI District Electoral Areas)
+    {
+        "name": "Scottish Parliamentary Region (2022 boundaries)",
+        "pattern": r"^S17\d{6}$",
+        "url": ("https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+                "Scottish_Parliamentary_Regions_December_2022_SC_BGC/FeatureServer/0/query"),
+        "code_field": "SPR22CD",
+        "name_field": "SPR22NM",
+    },
+    {
+        "name": "DCELLS Wales (2016 boundaries)",
+        "pattern": r"^W16\d{6}$",
+        "url": ("https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+                "DCELLS_Dec_2016_FEB_in_Wales_2022/FeatureServer/0/query"),
+        "code_field": "dcell16cd",
+        "name_field": "dcell16nm",
+    },
+    # DEA2014 (NI District Electoral Areas): add only if an NI dataset enters
+    # the Indirect pool; may need a NISRA service rather than ONS.
 ]
 
 # In-memory cache: one dataset repeats the same handful of codes across
@@ -85,7 +110,8 @@ def resolve_area_code_cached(code):
 
 
 if __name__ == "__main__":
-    # Three-outcome self-test: current code, historic code, garbage.
-    for test in ["E07000008", "E07000150", "XX123456"]:
+    # Self-test across all registry entries plus the failure outcomes:
+    # current LAD, SPR, DCELLS, historic LAD (not_in_layer), garbage.
+    for test in ["E07000008", "S17000011", "W16000001", "E07000150", "XX123456"]:
         result = resolve_area_code_cached(test)
         print(test, "->", result["status"], result["name"] or "")
