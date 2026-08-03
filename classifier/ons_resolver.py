@@ -120,7 +120,7 @@ def _load_ni_reference():
     """
     if _NI["lookup"] is None:
         lk = pd.read_csv(DEA_LOOKUP_CSV)
-        _NI["lookup"] = {row["DEA2014"]: str(row["District Electoral Area"]).strip()
+        _NI["lookup"] = {row["DEA2014"]: str(row["District Electoral Area"]).strip().lower()
                          for _, row in lk.iterrows()}
     if _NI["gdf"] is None:
         if not os.path.exists(OSNI_DEA_LOCAL):
@@ -131,7 +131,7 @@ def _load_ni_reference():
         gdf = gpd.read_file(OSNI_DEA_LOCAL)
         if gdf.crs is not None and gdf.crs.to_epsg() != 4326:
             gdf = gdf.to_crs(4326)
-        gdf["_name"] = gdf["FinalR_DEA"].astype(str).str.strip()
+        gdf["_name"] = gdf["FinalR_DEA"].astype(str).str.strip().str.lower()
         _NI["gdf"] = gdf
 
 
