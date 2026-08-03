@@ -3,8 +3,8 @@ Experiment 2: geocoding Indirect datasets (route 4 of the brief).
 
 Implements the brief's route 4 -- "if the data is not mappable by coordinates,
 add it to the map by linking with another dataset" -- for two handle types:
-postcodes (resolved via NSPL) and GSS area codes (resolved live via the ONS
-Open Geography Portal API, see ons_resolver.py).
+postcodes (resolved via NSPL) and GSS area codes (resolved via ons_resolver:
+live ONS API for Great Britain, file-based two-step chain for NI DEAs).
 
 Each route runs TWO independent extractors on the same rows so they can be
 compared:
@@ -16,6 +16,12 @@ Both feed the SAME lookup and the SAME sanity check, so the only thing that
 differs is the extraction. That isolates what Experiment 2 tests: can the
 LLM extract/disambiguate a location handle as well as, or better than, a rule?
 
+The dataset lists below are the Indirect pool from the scaled run (Experiment
+3, seed 42): 10 datasets classified Indirect by the deterministic pipeline and
+verified by hand (4 in the 64-sample validation, 6 while diagnosing the
+null-geometry bug). Split by handle type as identified by the classifier:
+2 postcode-handle, 8 area-code-handle.
+
 Design notes (grounded in the reading and Claire's guidance):
   - The LLM does NOT invent coordinates (Mai 2024: LLMs lack reliable geo-
     knowledge). It only extracts/normalises the handle; NSPL or the ONS API
@@ -26,6 +32,12 @@ Design notes (grounded in the reading and Claire's guidance):
     lookup itself (the Faure 2017 circularity, named and avoided).
   - The sanity check is built in and automatic (Paper 2's reliability-flag
     pattern): valid, live, inside the UK.
+  - The LLM's row view caps each VALUE at 80 characters but keeps every
+    column name visible (total ~8000 chars), rather than truncating the
+    whole row JSON blindly. Blind truncation hid the postcode field of a
+    187-column OCDS export entirely (a documented finding); per-value
+    truncation shows the full schema without pre-filtering columns by
+    location keywords, which would do part of the LLM's job for it.
   - Licence rule: only run on open / unrestricted datasets.
 """
 import os, re, csv, json, time
@@ -40,7 +52,7 @@ from ons_resolver import resolve_area_code_cached
 # ---------------------------------------------------------------------------
 # TEST_MODE True: one dataset per route, 10 rows, cheap on LLM calls.
 # TEST_MODE False: full dataset lists, 50 rows per dataset.
-TEST_MODE = True
+TEST_MODE = False
 
 NSPL_CSV = r"C:\Users\nkund\Downloads\NSPL_MAY_2026\Data\NSPL_MAY_2026_UK.csv"
 UK_SHOW  = "https://data.gov.uk/api/3/action/package_show"
@@ -50,6 +62,10 @@ AREA_OUT_CSV = "../outputs/experiment2_areacode_results.csv"
 
 SAMPLE_ROWS = 10 if TEST_MODE else 50
 
+# LLM row view limits (see design notes in the module docstring).
+VIEW_MAX_VALUE = 80      # characters kept per value
+VIEW_MAX_TOTAL = 8000    # cap on the serialised view
+
 # LLM (Gemini), same setup as the classifier arm (llm_classify.py).
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 _client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -58,20 +74,24 @@ LLM_MODEL = "gemini-3.5-flash-lite"   # fixed version, chosen on quota (see AI-u
 # UK postcode pattern (same rule the classifier uses).
 POSTCODE_UK_RE = re.compile(r'[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}')
 
-# GSS area code pattern: one country letter + 8 digits (E07000008, W06000015).
+# GSS area code pattern: one country letter + 8 digits (E07000008, N10000101).
 GSS_CODE_RE = re.compile(r'\b[EWSNK]\d{8}\b')
 
-# Postcode-handle Indirect datasets from the audit (open-licensed).
+# The Indirect pool from the scaled run (seed 42), split by handle type.
 POSTCODE_DATASETS_FULL = [
-    "housing-commitments-in-cambridgeshire-31-03-20161",
     "contracts-finder-notices-03-2016",
+    "bristol-city-council-tenders-over-5000",
 ]
 
-# Area-code-handle Indirect datasets. Cambridgeshire appears in both lists
-# deliberately: it carries LAD codes (clean test for this route) and the
-# postcode route mostly returns nothing on it, itself a comparison point.
 AREA_DATASETS_FULL = [
     "housing-commitments-in-cambridgeshire-31-03-20161",
+    "local-planning-authority-to-local-authority-district-april-2021-lookup-in-the-uk",
+    "scottish-parliamentary-regions-december-2024-names-and-codes-in-sc",
+    "department-for-chlidren-education-lifelong-learning-and-skills-december-2022-names-and-codes-in",
+    "countries-december-2016-names-and-codes-in-the-uk",
+    "covid-infection-survey-october-2020-to-country-lookup-for-the-uk",
+    "land-values",
+    "empvacdea",
 ]
 
 POSTCODE_DATASETS = POSTCODE_DATASETS_FULL[:1] if TEST_MODE else POSTCODE_DATASETS_FULL
@@ -133,7 +153,21 @@ def sanity_check(rec):
     return "pass"
 
 # ---------------------------------------------------------------------------
-# 3. TWO EXTRACTORS, POSTCODE ROUTE  (only the extraction differs)
+# 3. THE LLM ROW VIEW  (shared by both LLM extractors)
+# ---------------------------------------------------------------------------
+def row_view(row_dict, max_value=VIEW_MAX_VALUE, max_total=VIEW_MAX_TOTAL):
+    """Serialise a row for the LLM: every column name kept, each value capped
+    at max_value characters, whole view capped at max_total. Replaces blind
+    whole-JSON truncation, which hid late columns of wide exports entirely."""
+    trimmed = {}
+    for k, v in row_dict.items():
+        s = str(v)
+        trimmed[k] = s if len(s) <= max_value else s[:max_value] + "..."
+    out = json.dumps(trimmed, ensure_ascii=False)
+    return out if len(out) <= max_total else out[:max_total]
+
+# ---------------------------------------------------------------------------
+# 4. TWO EXTRACTORS, POSTCODE ROUTE  (only the extraction differs)
 # ---------------------------------------------------------------------------
 def extract_regex(row_text):
     """Deterministic: first postcode-shaped substring in the row, or None."""
@@ -141,7 +175,8 @@ def extract_regex(row_text):
     return m.group(0).strip() if m else None
 
 LLM_PROMPT = (
-    "You are given one row of a UK open-data table as JSON. "
+    "You are given one row of a UK open-data table as JSON (long values are "
+    "truncated with '...'). "
     "If the row contains a UK postcode that indicates WHERE this record is located, "
     "return it as a JSON object {\"postcode\": \"...\"} using the standard format "
     "(e.g. 'PO2 8SP'). If there is a postcode but it is the address of a supplier or "
@@ -156,7 +191,7 @@ def extract_llm(row_dict):
     """LLM: read the row, return the UK postcode as a location handle if present.
     The model extracts/normalises only; it must not invent a postcode.
     Uses the same google-genai client as the classifier arm."""
-    prompt = LLM_PROMPT + json.dumps(row_dict, ensure_ascii=False)[:2000]
+    prompt = LLM_PROMPT + row_view(row_dict)
     try:
         resp = _client.models.generate_content(model=LLM_MODEL, contents=prompt)
         txt = resp.text.strip().replace("```json", "").replace("```", "").strip()
@@ -168,7 +203,7 @@ def extract_llm(row_dict):
         return None, f"llm_error:{type(e).__name__}"
 
 # ---------------------------------------------------------------------------
-# 3b. TWO EXTRACTORS, AREA-CODE ROUTE  (ONS API replaces NSPL)
+# 4b. TWO EXTRACTORS, AREA-CODE ROUTE  (resolved via ons_resolver)
 # ---------------------------------------------------------------------------
 def extract_regex_area(row_text):
     """Deterministic: first GSS-shaped code in the row, or None."""
@@ -176,7 +211,8 @@ def extract_regex_area(row_text):
     return m.group(0).strip() if m else None
 
 LLM_AREA_PROMPT = (
-    "You are given one row of a UK open-data table as JSON. "
+    "You are given one row of a UK open-data table as JSON (long values are "
+    "truncated with '...'). "
     "If the row contains a GSS statistical area code that indicates WHERE this "
     "record is located (a letter E, W, S, N or K followed by 8 digits, "
     "e.g. 'E07000008'), return it as {\"code\": \"...\"}. "
@@ -189,7 +225,7 @@ LLM_AREA_PROMPT = (
 
 def extract_llm_area(row_dict):
     """LLM: read the row, return the GSS area code if present."""
-    prompt = LLM_AREA_PROMPT + json.dumps(row_dict, ensure_ascii=False)[:2000]
+    prompt = LLM_AREA_PROMPT + row_view(row_dict)
     try:
         resp = _client.models.generate_content(model=LLM_MODEL, contents=prompt)
         txt = resp.text.strip().replace("```json", "").replace("```", "").strip()
@@ -214,7 +250,7 @@ def area_sanity_check(result):
     return "pass"
 
 # ---------------------------------------------------------------------------
-# 4. FETCH A DATASET'S FIRST CSV  (shared by both routes)
+# 5. FETCH A DATASET'S FIRST CSV  (shared by both routes)
 # ---------------------------------------------------------------------------
 def fetch_csv(dataset_id, sample_rows):
     """Resolve the dataset, download its first CSV resource, return a DataFrame
@@ -246,7 +282,7 @@ def fetch_csv(dataset_id, sample_rows):
         return None
 
 # ---------------------------------------------------------------------------
-# 5. RUN ONE DATASET, POSTCODE ROUTE
+# 6. RUN ONE DATASET, POSTCODE ROUTE
 # ---------------------------------------------------------------------------
 def geocode_dataset(dataset_id, nspl, sample_rows=SAMPLE_ROWS, sleep=4.0):
     """For a sample of rows run both extractors, resolve via NSPL, sanity-check,
@@ -289,11 +325,11 @@ def geocode_dataset(dataset_id, nspl, sample_rows=SAMPLE_ROWS, sleep=4.0):
     return results
 
 # ---------------------------------------------------------------------------
-# 5b. RUN ONE DATASET, AREA-CODE ROUTE
+# 6b. RUN ONE DATASET, AREA-CODE ROUTE
 # ---------------------------------------------------------------------------
 def geocode_dataset_areacode(dataset_id, sample_rows=SAMPLE_ROWS, sleep=4.0):
     """Area-code twin of geocode_dataset: both extractors per row, resolved
-    through the ONS API (ons_resolver) instead of NSPL."""
+    through ons_resolver instead of NSPL."""
     import pandas as pd
     df = fetch_csv(dataset_id, sample_rows)
     if df is None:
@@ -341,7 +377,7 @@ def geocode_dataset_areacode(dataset_id, sample_rows=SAMPLE_ROWS, sleep=4.0):
     return results
 
 # ---------------------------------------------------------------------------
-# 6. MAIN
+# 7. MAIN
 # ---------------------------------------------------------------------------
 def write_results(rows, path):
     """Write a route's results to CSV and print its summary line."""

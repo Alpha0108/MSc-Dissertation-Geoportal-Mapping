@@ -4,7 +4,9 @@ Great Britain geographies resolve live via the ONS Open Geography
 Portal ArcGIS REST API (no boundary files to download, the
 anti-brittleness argument). Registry URLs and field names read from
 the live layer definitions; DCELLS code values confirmed by querying
-the layer itself (W16000001-4). Verified 2 August 2026.
+the layer itself (W16000001-4); CIS field confirmed by query
+(CIS20CD, and the layer carries no name field: survey areas are
+anonymous codes). Verified 2 August 2026.
 
 Northern Ireland DEAs (N10 codes) cannot use that route: no public
 query API for DEA boundaries was found on the documented routes (ONS
@@ -21,9 +23,9 @@ implementation detail.
 Vintage note: for several geographies the ONS serves boundaries for
 an older vintage than the code columns in the audited data (SPR 2022
 vs SPR24CD, DCELLS 2016 vs DCELLS22CD, Countries 2023 vs CTRY16CD/
-CTRY19CD, Regions 2020). The GSS code values are unchanged across
-these vintages, so the codes resolve against the older boundary
-layer. Record this in the method.
+CTRY19CD, Regions 2020, CIS Dec 2020 vs an October 2020 lookup). The
+GSS code values are unchanged across these vintages, so the codes
+resolve against the older boundary layer. Record this in the method.
 """
 import os
 import re
@@ -85,6 +87,16 @@ AREA_CODE_REGISTRY = [
                 "Regions_Dec_2020_EN_BUC_2022/FeatureServer/0/query"),
         "code_field": "RGN20CD",
         "name_field": "RGN20NM",
+    },
+    {
+        # The CIS layer carries no name field: survey areas are anonymous
+        # codes, so name_field repeats the code.
+        "name": "Covid Infection Survey area (Dec 2020 boundaries)",
+        "pattern": r"^J06\d{6}$",
+        "url": ("https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+                "Covid_Infection_Survey_Dec_2020_UK_BGC/FeatureServer/0/query"),
+        "code_field": "CIS20CD",
+        "name_field": "CIS20CD",
     },
 ]
 
@@ -202,9 +214,9 @@ def resolve_area_code_cached(code):
 
 
 if __name__ == "__main__":
-    # Self-test: all six geographies plus the failure outcomes.
-    # LAD, SPR, DCELLS, Country, Region, NI DEA, historic LAD, garbage.
+    # Self-test: all seven geographies plus the failure outcomes.
     for test in ["E07000008", "S17000011", "W16000001", "E92000001",
-                 "E12000007", "N10000101", "E07000150", "XX123456"]:
+                 "E12000007", "N10000101", "J06000101", "E07000150",
+                 "XX123456"]:
         result = resolve_area_code_cached(test)
         print(test, "->", result["status"], result["name"] or "")
