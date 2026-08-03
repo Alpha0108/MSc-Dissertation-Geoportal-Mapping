@@ -1,10 +1,22 @@
-"""ONS Open Geography Portal area-code resolver.
+"""Area-code resolver for Experiment 2 (clean route).
 
-Resolves GSS area codes to geometry via the ONS ArcGIS REST API,
-instead of downloading boundary files (which would be brittle).
-Registry URLs and field names read from the live layer definitions;
-DCELLS code values confirmed by querying the layer itself
-(W16000001-4). Verified 2 August 2026.
+Great Britain geographies resolve live via the ONS Open Geography
+Portal ArcGIS REST API (no boundary files to download, the
+anti-brittleness argument). Registry URLs and field names read from
+the live layer definitions; DCELLS code values confirmed by querying
+the layer itself (W16000001-4). Verified 2 August 2026.
+
+Northern Ireland DEAs (N10 codes) cannot use that route: no public
+query API for DEA boundaries was found on the documented routes (ONS
+portal: absent; OSNI's former ArcGIS item: returns "Item does not
+exist"; NISRA: file downloads only), and the published OSNI boundary
+file carries area names but no N10 codes. The NI route is therefore
+file-based and two-step: code -> name via dea2014_lookup.csv (80
+pairs, extracted from the NISRA statistical table empvacdea, which
+publishes both columns), then name -> polygon via the OSNI DEA 2012
+GeoJSON (the areas in force since 2014), downloaded once and cached
+on disk. This asymmetry is a documented finding, not an
+implementation detail.
 
 Vintage note: for several geographies the ONS serves boundaries for
 an older vintage than the code columns in the audited data (SPR 2022
@@ -12,17 +24,24 @@ vs SPR24CD, DCELLS 2016 vs DCELLS22CD, Countries 2023 vs CTRY16CD/
 CTRY19CD, Regions 2020). The GSS code values are unchanged across
 these vintages, so the codes resolve against the older boundary
 layer. Record this in the method.
-
-Not covered: NI District Electoral Areas (DEA2014). Not served by
-ONS; OSNI/OpenDataNI hosts them on a separate ArcGIS. Deferred until
-the empvacdea data is inspected: if its DEA2014 column holds names
-rather than GSS codes, it belongs to the place-name route instead.
 """
+import os
 import re
 from io import BytesIO
 
 import requests
 import geopandas as gpd
+import pandas as pd
+
+_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# --- Northern Ireland DEA route (file-based, see module docstring) ---
+DEA_LOOKUP_CSV = os.path.join(_DIR, "dea2014_lookup.csv")
+OSNI_DEA_URL = ("https://admin.opendatani.gov.uk/dataset/"
+                "02e0efc8-fa81-4b90-9213-a3da5934db0d/resource/"
+                "fa6e390a-9150-4b47-8a8a-a78a9603914d/download/"
+                "osni_open_data_largescale_boundaries_district_electoral_areas_2012.geojson")
+OSNI_DEA_LOCAL = os.path.join(_DIR, "osni_dea_2012.geojson")
 
 # Maps a code pattern to the ONS service that resolves it.
 # One place to update if ONS renames a layer (the anti-brittleness argument).
@@ -69,13 +88,65 @@ AREA_CODE_REGISTRY = [
     },
 ]
 
+NI_DEA_PATTERN = r"^N10\d{6}$"
+NI_LAYER_NAME = "NI District Electoral Area (2012 boundaries, file-based)"
+
 # In-memory cache: one dataset repeats the same handful of codes across
-# hundreds of rows; this collapses that to one API request per code.
+# hundreds of rows; this collapses that to one request/lookup per code.
 _CACHE = {}
+
+# Lazily loaded NI reference data (lookup table and boundary frame).
+_NI = {"lookup": None, "gdf": None}
+
+
+def _load_ni_reference():
+    """Load the DEA code->name lookup and the OSNI boundary file.
+
+    The OSNI GeoJSON is downloaded once and cached on disk, then read
+    locally on subsequent runs. Raises on failure; callers convert to
+    a request_failed status.
+    """
+    if _NI["lookup"] is None:
+        lk = pd.read_csv(DEA_LOOKUP_CSV)
+        _NI["lookup"] = {row["DEA2014"]: str(row["District Electoral Area"]).strip()
+                         for _, row in lk.iterrows()}
+    if _NI["gdf"] is None:
+        if not os.path.exists(OSNI_DEA_LOCAL):
+            r = requests.get(OSNI_DEA_URL, timeout=300)
+            r.raise_for_status()
+            with open(OSNI_DEA_LOCAL, "wb") as f:
+                f.write(r.content)
+        gdf = gpd.read_file(OSNI_DEA_LOCAL)
+        if gdf.crs is not None and gdf.crs.to_epsg() != 4326:
+            gdf = gdf.to_crs(4326)
+        gdf["_name"] = gdf["FinalR_DEA"].astype(str).str.strip()
+        _NI["gdf"] = gdf
+
+
+def _resolve_ni_dea(code):
+    """NI route: code -> name (lookup csv) -> polygon (OSNI file)."""
+    try:
+        _load_ni_reference()
+    except Exception as e:
+        return {"geometry": None, "name": None, "layer": NI_LAYER_NAME,
+                "status": "request_failed", "detail": str(e)}
+    name = _NI["lookup"].get(code)
+    if name is None:
+        # N10-shaped code absent from the 80-pair lookup.
+        return {"geometry": None, "name": None, "layer": NI_LAYER_NAME,
+                "status": "not_in_layer"}
+    match = _NI["gdf"][_NI["gdf"]["_name"] == name]
+    if len(match) == 0:
+        # Name known to NISRA but not matched in the OSNI file: the
+        # two-agency identifier gap surfacing as a real failure.
+        return {"geometry": None, "name": name, "layer": NI_LAYER_NAME,
+                "status": "not_in_layer"}
+    return {"geometry": match.iloc[0].geometry, "name": name,
+            "layer": NI_LAYER_NAME, "status": "ok"}
 
 
 def resolve_area_code(code):
-    """Resolve a GSS area code to geometry via the ONS API.
+    """Resolve a GSS area code to geometry.
 
     Returns a dict with keys: geometry, name, layer, status.
     status is one of:
@@ -84,9 +155,11 @@ def resolve_area_code(code):
                               layer (e.g. historic E07 abolished in a
                               reorganisation). A finding, not a bug.
       'no_matching_geography' code matches no registry entry
-      'request_failed'        network or API error (detail key added)
+      'request_failed'        network or file error (detail key added)
     """
     code = code.strip().upper()
+    if re.match(NI_DEA_PATTERN, code):
+        return _resolve_ni_dea(code)
     for entry in AREA_CODE_REGISTRY:
         if re.match(entry["pattern"], code):
             params = {
@@ -117,7 +190,7 @@ def resolve_area_code_cached(code):
     """Cached wrapper around resolve_area_code.
 
     request_failed results are deliberately not cached, so a transient
-    timeout is retried on the next call rather than remembered.
+    failure is retried on the next call rather than remembered.
     """
     code = code.strip().upper()
     if code in _CACHE:
@@ -129,9 +202,9 @@ def resolve_area_code_cached(code):
 
 
 if __name__ == "__main__":
-    # Self-test across all registry entries plus the failure outcomes:
-    # LAD, SPR, DCELLS, Country, Region, historic LAD, garbage.
+    # Self-test: all six geographies plus the failure outcomes.
+    # LAD, SPR, DCELLS, Country, Region, NI DEA, historic LAD, garbage.
     for test in ["E07000008", "S17000011", "W16000001", "E92000001",
-                 "E12000007", "E07000150", "XX123456"]:
+                 "E12000007", "N10000101", "E07000150", "XX123456"]:
         result = resolve_area_code_cached(test)
         print(test, "->", result["status"], result["name"] or "")
