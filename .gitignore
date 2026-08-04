@@ -10,3 +10,4 @@ boundaries/*.zip
 *.xlsx
 .env 
 classifier/test.tif 
+classifier/osni_dea_2012.geojson
