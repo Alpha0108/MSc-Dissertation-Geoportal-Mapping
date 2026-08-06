@@ -1,0 +1,203 @@
+id,class,reason,formats
+660b7c6a-cdec-4c02-90c7-d63e91825c42,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","GeoTIF,TXT"
+f49245d0-cdc5-4ce6-805c-c6bcbc588bf5,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+a62aae1b-6a4d-4f64-8dbf-91e82818574a,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+ec7f2cd8-abf0-5241-938b-43214a0c27f3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+22673784-3b08-45ae-b9be-4b7c12a2c064,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+06d31e10-a2a8-4d53-9ff3-567714a0a9f3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+cde8e094-8782-5f86-99c7-bbb9ed6a7875,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+851b2e89-04d6-49d2-b2d6-0e603d7e11d1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+14ab8cdb-d05b-46f4-9aca-3f9fa44b7be9,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","ESRI REST,HTML"
+265031ca-c9ce-59c8-8f65-2a8ef732e3a2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+2ca65c14-710c-49ca-9da8-39566fc35549,Unavailable,"skipped_large (163,959,992 bytes)","CSV,HTML,XML"
+866865d7-bce6-44e8-94df-7e357b06f046,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF,XML"
+36e5a74b-d60f-4b1c-b26c-fa8afb4bc43d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+2234a851-c0ad-47c0-8d0b-e8059d085dac,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+b7a23042-054c-47d2-9a7a-9c6a78e3d987,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+b1afd8d2-6e14-4ec4-9a09-652221a6cb71,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","ESRI REST,FGDB/GDB,PDF,SHP,WMS"
+2e21c842-640b-4008-8107-f3b654c75e3f,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+8a806c36-82e9-47a1-8b24-8e28b65a0e2b,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+b586b5bb-aef1-416f-8c79-bd7e6e18547d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+86c5737d-df2c-5df6-b193-7dc6507c3fe9,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+11800504-dbba-4ee6-b803-c1ff199d8e78,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,XLS"
+42bce16d-1481-5ede-a26a-13324af26661,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+15fdd824-a062-4af3-903a-c6002068b497,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","(none),CSV,HTML,TXT"
+3b4f4140-8105-4003-bd7e-9387489807ee,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+d085218c-b0a6-44ea-9adc-f4d2fae0d8b3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+e5910031-42b9-4e50-b0f0-95e1b71a7d81,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,XLS"
+eedd386a-893c-4ed0-a3f0-af3d1c8d9e62,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+15e06264-5e85-4ab8-8da1-0d26a8f226e7,Unavailable,"skipped_large (244,294,092 bytes)","CSV,HTML,XML"
+219ba84b-07ae-4ae0-bf90-67d0a7544272,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+a477aa82-1bd9-42b6-9192-b8f91e2b1967,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","ESRI REST,HTML,XML,other"
+e4b53f62-85df-4fdf-b773-1d6411498804,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+765bc059-049f-41c8-b16e-691569e81b38,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+bd5b20e4-b7b7-4531-8ba0-8b367668c9a6,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","DOCX,HTML"
+ea395503-14bf-487f-aff4-fec458c79651,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+1c862f61-d700-e64f-36b6-ba3c5d19839f,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+120052ba-2aec-455d-80cc-4ca4cec740ae,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+d7066542-62b4-472a-8fb0-90525941b12a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+19227a30-dfd5-5f35-b905-9060352e608e,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+e9ca724b-ee70-43c4-a6d6-95275c52e2ab,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+2889ef01-f841-4832-9d30-d817cd25430f,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+69e52210-66ad-40ea-80aa-c0a54ed9c4f8,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+81181273-4196-491a-a571-b7b3a2ae57ce,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+fb32aea4-6a96-5d71-b9ca-653b81bb0a1c,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JP2,PDF,other"
+a9b739d0-133a-4820-a4e2-4b1e94fcf33e,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+7fe7d963-bdc6-49af-bcff-aea6dbd42436,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,other"
+371d84b2-e439-4c39-a4ef-8817d65a1485,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+cd0cf073-0aca-42d5-9a1d-b53f99a33dc8,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+6df87bf4-65fc-4248-8c31-6ca6e211bf57,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+f2609edd-0979-430e-b9ba-e1331ec566b8,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+980a2a50-7838-48c5-851d-fdb8e56a93f9,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","CSV,DOC,DOCX,HTML,XLSX"
+d15de854-b558-5c04-98f8-ac20c69a6613,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JP2,PDF,other"
+3499d04a-9579-42e7-ae38-c2c3ffd0dbe0,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+00ee9321-3be5-44b2-b0f5-b8fac11a3cf7,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+0608ec93-5c7e-4b27-be5d-546e6233ceb8,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+78a132d7-b033-48df-a435-e5b78001bce3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF,XML"
+2a905d29-d2c0-47a6-9b55-d4d4fc9825db,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+fc031826-1ead-4dd7-b54d-275a5cd92643,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+f6f7d6c9-c373-50b8-94ca-55013419f6eb,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+8a0b0871-60f1-4c81-9af6-523f14b47b07,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+fa4ceee3-a4eb-4a59-a1ea-de06b01c6438,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+0c296cf4-fae3-485b-83e0-d2f2a10174e5,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,XLS"
+49b87970-cac4-5f9f-9a17-2d29b3ca8ca0,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JP2,PDF,other"
+90c663ef-d68b-4d28-ba26-af93b92d7f1a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+f0bf2e8c-31aa-45ac-acd0-48819b9ee162,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,XLS"
+cd8fad07-5553-4cc3-af12-06e7c29f018a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+d12069ed-568d-4a08-a9fd-64c0d7664dc7,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+921dfa5c-891f-4e18-a29e-db7ff0883201,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+7be9b5d2-c1dd-442e-9b43-55508432f743,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+1297a219-bba9-467d-b199-66128992e7c1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+42782066-ea05-4372-a3dd-dc39c7a7306a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+3fa65832-f000-4159-abd4-9c0d37f4ba8b,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+43225cd1-fe8a-4c49-8d23-1aa80c9aaffb,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+f8245dbf-af7e-477b-8b43-23ab36bc6b29,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+4f5e3dbb-614f-42d6-992a-b0d43618a3e3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+7b4fef7e-7cae-4379-97b8-62b03e9ac83d,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","HTML,ZIP"
+895aa8ef-5512-4b59-952d-d35aab1e6518,Unavailable,"skipped_large (359,936,777 bytes)","CSV,HTML,XML"
+15ba9b13-3317-43cb-8bd9-74d4387cf4b6,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+224fe774-b409-49b6-8435-e94cd8364421,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+09cac55e-e8f7-66da-599a-0de9ccc366fe,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,KML,ZIP"
+b7202d46-ab66-56e6-aa42-63456240e175,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+b51c2498-d287-4ac4-ac52-7771ead709e8,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+ce9f0272-f94f-4cd5-8f35-f3e1e46ecb22,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,PDF,ZIP"
+7b5fb000-4f2d-4e3f-912e-38fb31e98189,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+5de510e7-12c9-48fa-bcf3-4e8f3d18264e,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+4e7bad54-07ba-5a95-8d6e-06dda1ae0644,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+2e9c5f0f-9aad-44c0-9905-098263d211e7,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+a16d4d44-5ea0-5792-9832-44a4571af36e,Unavailable,"skipped_large (90,051,526 bytes)",ZIP
+8bf45bc6-5f7a-44da-85ac-630d086b7766,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+374c18fd-8d0e-4366-9437-2862924c316f,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+58daf9f0-6432-42c5-ab15-7dd1d4058d71,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,XML"
+26c4305b-522e-455d-8adb-2e107e0230fe,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+f5ad5bc6-0bb6-b7f5-9818-0346cf06a0b2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+4e7568ad-6ba9-4c78-b09c-6293016a54f9,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+2ca61760-ecef-4528-ab9f-7b30c6c831ff,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+dcf1caa3-fc50-5e35-6742-e0cdfb3a38c3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+94b406f3-54e1-4b56-b562-75428aa5fa8a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,XML"
+47d7bde9-8232-4c3f-8c9c-11e8e1dc2944,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+25bc5d51-328a-53fd-b865-00c5307c2100,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+42d13bb5-3339-486b-acf6-6274e87db65f,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+8681495d-da4c-5994-aea8-430f1b31023c,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","PDF,other"
+29cd4cff-1e38-4984-9f81-317d4e036158,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+7559558c-cf17-4049-b222-4539b4a44e6d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+c0987c99-f975-4a08-9650-f5cd87da344c,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+c19dfa14-5777-45eb-a54a-8644c71e137e,Unavailable,"skipped_large (257,508,641 bytes)","HTML,SHP,other"
+362dcac5-ad2a-4e68-ae5a-5bba40f0a806,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+f3380ae3-d424-4d88-b029-a5cd13ff2b3a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,XML"
+56a5beb2-090f-45a2-bda7-613e838436e7,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+475617db-ae44-47ee-81ae-29f97c6daf86,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+0fe9e495-6b60-4c7a-8baf-7b825e177e04,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+5f8cd8c2-d6e6-51a8-b7cd-2f20c2a87b31,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+f5b27623-0538-44a2-bc68-2ca795511597,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+615e2a59-4c87-4015-bd7d-013a9023962b,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","(none),CSV,HTML,ZIP"
+1a3bb9a2-8e63-47b7-9499-8b06de9e0100,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,PDF,ZIP"
+f7188689-4476-449d-a788-06eebf67225d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+3318053e-cef8-4471-85fe-6cbcc426ce46,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+4a2250be-2cd6-48c0-b18d-6cadd6374aae,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+aa76eedd-4e06-4bc8-9448-bc6a65ec4fad,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+660a93d5-8a55-4029-91d4-b04ed7c8b0cf,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+cb8a7ea3-a8e5-4470-8621-fb3422c88e2b,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF/A-1
+9fb3ea50-0fe5-40fe-99a1-d84c1a6be3d5,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+ac6c6cac-689a-421e-8d78-3013385ab6b9,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+9f986822-aa71-4a38-9a6e-10ab1f5dbca9,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+6e38b9ad-8ceb-49c1-9f62-2679dd6b6584,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","ESRI REST,HTML"
+ae92cf67-b3e3-426e-9b44-1c5a6f8f9bed,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+993d115a-ce40-4648-abfe-4f3cc8f9e3f7,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+9b9731f2-f691-4d05-8a25-29a46e6113da,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+4c53821c-f715-4acd-bbf4-47e44c93d8a8,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+3719addb-cdf4-430a-87d0-413550ed48f4,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+d7ae0e91-f272-4ea7-8153-295b642210ca,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+f5c63b7b-7d05-49df-907a-910d178466d9,Unavailable,"retrieval failed (dead link, timeout, or refused)","ESRI REST,FGDB/GDB,KML,MXD,SHP,WMS"
+e668ac49-2403-4c91-a61f-09d249da26ac,Unavailable,"retrieval failed (dead link, timeout, or refused)","GEOJSON,HTML,SHP,ZIP"
+52ad7591-0e45-4a21-a603-abeceb75aff3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,XML"
+4334c113-fafc-5c29-8b6e-8999c5b0c4ed,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+3cbc48b7-a0aa-4361-8227-41426737b7a1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",XML
+a5fd2d98-87b7-48b9-a79f-4b8cec6f661a,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+9607fff0-13aa-4b94-a8db-8b062e4d644c,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+69f4f070-d70a-43c8-b224-354758f4f492,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,WMS"
+16e683c4-0a53-515d-bee1-221174e0eb89,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+7a09581b-2670-4701-99b3-6f4801ab53b9,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","EPUB3,PDF"
+f3c8db2a-d2c0-4fd3-ac9d-71a72c3aa125,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+3224cfff-cf96-48b5-82fd-6bb470c3f2c1,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+28f68dd9-0d3c-4794-b950-aa279432585c,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","(none),CSV,HTML,TXT"
+72f6c623-8c2a-4c6d-adbd-703c300ab498,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+7fef2325-9639-4171-b7b6-ef8264a1b9c4,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+f54d0ead-8339-438d-bc20-d74b9de3555d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF/A-1
+a0d675fd-27f5-688b-a149-deda6ddbe3da,Unavailable,"skipped_large (113,238,802 bytes)","HTML,KML,ZIP"
+74b921cc-4605-46bc-a5bd-33b422592674,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+a65bd219-62f7-50ac-8293-d8c038ae846a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+85d990eb-e2a9-48da-bdb6-08e056abed15,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+9be64ba4-771b-44ac-9248-a26272df4f9a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+55b8765b-cdf7-4058-b0b0-3ff3693e9da3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+bcbe1d55-ac66-4c21-b51a-30f534a7de9c,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+1162d606-2bf5-4296-b9fe-906847ca4377,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+6c4f156b-fd42-4e98-82b1-e17add3c2cd4,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+2ef5b732-d160-49b6-9727-ce8dd93b0129,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+4c47aadf-94c5-467b-aa29-678e7398ee18,Unavailable,"skipped_large (137,640,719 bytes)","HTML,PDF,XML"
+3feb6f3e-1a76-429b-ae77-9e579594bab6,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+f17d967a-98c0-454f-a07b-f95d4a2820f1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF,PDF/A-1"
+fa156452-be7c-4a0b-939e-3b9525becfce,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+5d02acce-e1aa-1cac-738d-28159bd2c620,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+b32a6bd3-cf3e-40e3-9719-48c86dae913c,Unavailable,"skipped_large (220,379,626 bytes)","GML,HTML,SHP,other"
+8b13cf08-8c55-55ac-8096-0cdf3c2564eb,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+bdf984ec-0ae3-4913-86ab-a63dd02301b2,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+4296c80b-95da-484f-be4e-60b8de3d54ec,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+5ab63fa9-a2c1-4c4c-9ec7-de132d0395b1,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+24f7813a-a86c-44af-b115-821fb5944b56,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+9c62be3d-b85a-4316-8608-88146b18c77c,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+371d503e-867e-43fb-a783-7986c4a9d9aa,Unavailable,"retrieval failed (dead link, timeout, or refused)","HTML,PDF,ZIP"
+8cb7c728-4a94-46bd-aaab-975cd4cd7b61,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+8679e449-f997-520d-8839-f90354515fe3,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+9dccc74a-9abb-453a-9c06-f32fb34a9662,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+dfaef75f-e0f7-4f60-9606-a609937a8131,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+a50d5de5-b635-4143-99d2-03d2b7865f96,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+a8eb0451-fda4-4087-a7e7-92d6d00eefbf,Unavailable,"declared data URL returned an HTML page, not data (soft failure, review)","(none),CSV,HTML"
+c22b4f9a-af11-47cc-bb12-6881743de3fa,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+2617ad25-ecab-461f-a01b-d0933dd61f6d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF/A-1
+02fa7097-c3a5-518f-ad48-29c344ed5334,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JP2,PDF,other"
+eda3f14e-f912-4f4c-931c-c2f1cd854cba,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+ae7fcf69-40de-4f5a-a820-9da56c060b48,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+2676a6c2-bfc3-4295-940e-d67b4d596032,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+eb02f9dd-5d26-5d58-9e6e-f044dfbad587,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+fe1848c9-4930-5ba1-9324-9ab33079239a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JP2,PDF,other"
+1f32dcca-b61a-49c3-bfb6-01e5651b4296,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+ef5097e8-7bd4-478b-941d-d72f1425c294,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+ed89d0e9-34ce-44c8-b840-32a96545afae,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+c297e8b8-44ab-4366-a362-8dc9df34c776,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+ac0486e3-94e0-42fd-87c3-ff209f0b0e3f,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+34cfd5e8-1a2d-4102-9fbd-2af43f171a9b,Unavailable,"retrieval failed (dead link, timeout, or refused)","CSV,HTML"
+802083ae-0be4-42c8-b70d-0b18d0dcfec7,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+025fcebf-1b52-4013-9cd3-006ab1f00bf9,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+1d3d26f2-1d07-48f0-ac0a-d32339817ba2,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+0f942b6f-48e6-4355-b4a4-c33315153c8b,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+1f8a3461-58b4-41f7-9ff7-080708eb667d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+c72f957e-21f8-4c01-b30b-9911aea9346d,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+2c093ce2-111d-47dd-a8dd-f39c3d531033,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",HTML
+a6ece3cd-6031-504d-9431-35fff4d9f19c,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","JPG,PDF"
+1529d1c0-25cc-4d8d-96af-0217a3987dcb,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
+03e81300-d2ae-4a38-91c5-c3b42fd6fa6a,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",PDF
+f4f7dee2-744c-5a87-bb26-21e613b1ee22,Unavailable,"no fetchable file resource (services/HTML only, or no resources)",other
+1da0b1c2-090e-47f6-8272-9b181f72cb8f,Unavailable,"retrieval failed (dead link, timeout, or refused)","SHP,other"
+4e55ea51-c4cd-44c5-9591-768af44aaa24,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,other"
+47e4c1cb-94e4-46a2-a03d-776edacf8ec5,Unavailable,"no fetchable file resource (services/HTML only, or no resources)","HTML,PDF"
