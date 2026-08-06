@@ -1,12 +1,12 @@
 dataset,regex_postcode,regex_lat,regex_long,regex_flag,llm_postcode,llm_lat,llm_long,llm_flag,llm_note,agree
 contracts-finder-notices-03-2016,B7F5EC,,,fail_not_found,EC2M 2RB,51.519283,-0.087270,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,SW3 6NP,51.489744,-0.170831,pass,,no
+contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,SW3 6NP,51.489744,-0.170831,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,DE1 3QT,52.925506,-1.468774,pass,DE1 3QT,52.925506,-1.468774,pass,supplier/third-party address,yes
 contracts-finder-notices-03-2016,CC48DD,,,fail_not_found,TS21 3FG,54.670060,-1.453355,pass,,no
 contracts-finder-notices-03-2016,D83DA,,,fail_not_found,TS10 4RF,54.576136,-1.101605,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,LN4 2EX,53.151625,-0.413809,pass,LN4 2EX,53.151625,-0.413809,pass,supplier/third-party address,yes
 contracts-finder-notices-03-2016,HD1 3LD,53.641517,-1.786331,pass,HD1 3LD,53.641517,-1.786331,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,BD90FB,,,fail_not_found,SW82LL,51.485378,-0.125548,pass,,no
+contracts-finder-notices-03-2016,BD90FB,,,fail_not_found,SW82LL,51.485378,-0.125548,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,HG1 2SG,53.994858,-1.546015,pass_terminated_postcode,supplier/third-party address,no
 contracts-finder-notices-03-2016,B4C8DB,,,fail_not_found,EC4A 1DE,51.516622,-0.108973,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,FY8 4TS,53.739994,-2.961991,pass,FY8 4TS,53.739994,-2.961991,pass,supplier/third-party address,yes
@@ -16,40 +16,20 @@ contracts-finder-notices-03-2016,CW2 6EL,53.082513,-2.434884,pass,CW11 1HZ,53.14
 contracts-finder-notices-03-2016,F57CD,,,fail_not_found,SW1A 2BQ,51.501638,-0.126768,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,NW9 5EQ,51.594930,-0.254649,pass,NW9 5EQ,51.594930,-0.254649,pass,supplier/third-party address,yes
 contracts-finder-notices-03-2016,SW1H 9AJ,51.500036,-0.134600,pass,SW1H 9AJ,51.500036,-0.134600,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,BN7 1UE,50.871785,0.000890,pass,BN7 1UE,50.871785,0.000890,pass,,yes
+contracts-finder-notices-03-2016,BN7 1UE,50.871785,0.000890,pass,BN7 1UE,50.871785,0.000890,pass,supplier/third-party address,yes
 contracts-finder-notices-03-2016,SW1H 9AJ,51.500036,-0.134600,pass,SW1H 9AJ,51.500036,-0.134600,pass,supplier/third-party address,yes
 contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,BD1 1HX,53.792864,-1.751759,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,A605AF,,,fail_not_found,DL7 8AH,54.333019,-1.439177,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,,,,fail_not_found,,no
 contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,LS2 8BB,53.802576,-1.544706,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,B63EA,,,fail_not_found,LS14 1NZ,53.832375,-1.466741,pass,supplier/third-party address,no
+contracts-finder-notices-03-2016,B63EA,,,fail_not_found,LS14 1NZ,53.832375,-1.466741,pass,,no
 contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,LS14 1NZ,53.832375,-1.466741,pass,,no
 contracts-finder-notices-03-2016,F78CD,,,fail_not_found,CW11 1HZ,53.145340,-2.370437,pass_terminated_postcode,supplier/third-party address,no
 contracts-finder-notices-03-2016,FA4Z4FE,,,fail_not_found,OX28 4AX,51.781189,-1.487388,pass,,no
 contracts-finder-notices-03-2016,JK77YF,,,fail_not_found,LS14 1NZ,53.832375,-1.466741,pass,,no
 contracts-finder-notices-03-2016,D3X5OT,,,fail_not_found,LS1 1UR,53.802177,-1.548522,pass,supplier/third-party address,no
 contracts-finder-notices-03-2016,AE5D7EE,,,fail_not_found,YO23 2BB,53.929724,-1.113616,pass,,no
-contracts-finder-notices-03-2016,CD69ED,,,fail_not_found,WR2 6AJ,52.197379,-2.243081,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,FE82CF,,,fail_not_found,S1 1WB,53.379149,-1.465225,pass,,no
-contracts-finder-notices-03-2016,SW1H 9AJ,51.500036,-0.134600,pass,SW1H 9AJ,51.500036,-0.134600,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,M13 9PL,53.466926,-2.233578,pass,M13 9PL,53.466926,-2.233578,pass,,yes
-contracts-finder-notices-03-2016,B16CC,,,fail_not_found,S1 1WB,53.379149,-1.465225,pass,,no
-contracts-finder-notices-03-2016,TT96HT,,,fail_not_found,S1 1WB,53.379149,-1.465225,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,TT96HT,,,fail_not_found,S1 1WB,53.379149,-1.465225,pass,,no
-contracts-finder-notices-03-2016,SW1H 9AJ,51.500036,-0.134600,pass,SW1H 9AJ,51.500036,-0.134600,pass,,yes
-contracts-finder-notices-03-2016,D019CE,,,fail_not_found,MK9 3EJ,52.043275,-0.760815,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,SW1P 4DF,51.495868,-0.129786,pass,SW1P 4DF,51.495868,-0.129786,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,L1 9EF,53.402248,-2.972902,pass,L1 9EF,53.402248,-2.972902,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,F6F3CE,,,fail_not_found,ST4 1HH,53.005126,-2.182212,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,W223UY,,,fail_not_found,E15 1BJ,51.544201,0.002760,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,F76BA,,,fail_not_found,CB2 8BF,52.188669,0.129339,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,W223UY,,,fail_not_found,E15 1BJ,51.544201,0.002760,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,F812FB,,,fail_not_found,LN2 2LT,53.268691,-0.491418,pass,,no
-contracts-finder-notices-03-2016,C259DA,,,fail_not_found,NP10 8QQ,51.566687,-3.029686,pass,supplier/third-party address,no
-contracts-finder-notices-03-2016,HP14 4UE,51.674954,-0.786699,pass,HP14 4UE,51.674954,-0.786699,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,SW1P 4DF,51.495868,-0.129786,pass,SW1P 4DF,51.495868,-0.129786,pass,supplier/third-party address,yes
-contracts-finder-notices-03-2016,B4 6NH,52.484784,-1.893809,pass,B4 6NH,52.484784,-1.893809,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,BS6 7TF,51.485711,-2.598892,pass,BS6 7TF,51.485711,-2.598892,pass,supplier/third-party address,yes
+bristol-city-council-tenders-over-5000,BS6 7TF,51.485711,-2.598892,pass,Bs6 7tf,51.485711,-2.598892,pass,supplier/third-party address,yes
 bristol-city-council-tenders-over-5000,BS148SZ,51.413404,-2.538573,pass,BS14 8SZ,51.413404,-2.538573,pass,supplier/third-party address,yes
 bristol-city-council-tenders-over-5000,BS4 5BE,51.433543,-2.546938,pass,BS4 5BE,51.433543,-2.546938,pass,supplier/third-party address,yes
 bristol-city-council-tenders-over-5000,BS9 2QQ,51.493974,-2.649633,pass,BS9 2QQ,51.493974,-2.649633,pass,supplier/third-party address,yes
@@ -79,23 +59,3 @@ bristol-city-council-tenders-over-5000,BS37 6JL,51.538805,-2.401186,pass,BS37 6J
 bristol-city-council-tenders-over-5000,BS3 2AW,51.441828,-2.616850,pass,BS3 2AW,51.441828,-2.616850,pass,supplier/third-party address,yes
 bristol-city-council-tenders-over-5000,BS10 7SA,51.518064,-2.649327,pass_terminated_postcode,BS10 7SA,51.518064,-2.649327,pass_terminated_postcode,supplier/third-party address,yes
 bristol-city-council-tenders-over-5000,GL52 7DG,51.946967,-2.081566,pass,GL52 7DG,51.946967,-2.081566,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,SN3 5JY,51.555701,-1.722801,pass,SN3 5JY,51.555701,-1.722801,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,EX5 1DR,50.708908,-3.412995,pass,EX5 1DR,50.708908,-3.412995,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,NN16 8YJ,52.404039,-0.717047,pass,NN16 8YJ,52.404039,-0.717047,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,BS16 3JB,51.475659,-2.535592,pass,BS16 3JB,51.475659,-2.535592,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,NG11 7EP,52.915396,-1.156445,pass,NG11 7EP,52.915396,-1.156445,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,BS3 2HR,51.437681,-2.628994,pass_terminated_postcode,BS3 2HR,51.437681,-2.628994,pass_terminated_postcode,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,EX5 1DR,50.708908,-3.412995,pass,EX5 1DR,50.708908,-3.412995,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,BS49 5BN,51.373924,-2.802018,pass,BS49 5BN,51.373924,-2.802018,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,BS3 2HR,51.437681,-2.628994,pass_terminated_postcode,BS3 2HR,51.437681,-2.628994,pass_terminated_postcode,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,IV36 3EF,57.612467,-3.623038,pass,IV36 3EF,57.612467,-3.623038,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,SO16 6PB,50.931932,-1.427666,pass,SO16 6PB,50.931932,-1.427666,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,HG3 1GY,53.975513,-1.566945,pass,HG3 1GY,53.975513,-1.566945,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,EX5 1DR,50.708908,-3.412995,pass,EX5 1DR,50.708908,-3.412995,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,LU1 3LU,51.865325,-0.409297,pass,LU1 3LU,51.865325,-0.409297,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,LU1 3LU,51.865325,-0.409297,pass,LU1 3LU,51.865325,-0.409297,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,BS6 5DQ,51.469737,-2.589367,pass,BS6 5DQ,51.469737,-2.589367,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,MK4 1GA,52.017348,-0.768892,pass,MK4 1GA,52.017348,-0.768892,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,EX5 1DR,50.708908,-3.412995,pass,EX5 1DR,50.708908,-3.412995,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,EX5 1DR,50.708908,-3.412995,pass,EX5 1DR,50.708908,-3.412995,pass,supplier/third-party address,yes
-bristol-city-council-tenders-over-5000,NE3 3PF,55.011201,-1.623643,pass,NE3 3PF,55.011201,-1.623643,pass,supplier/third-party address,yes
