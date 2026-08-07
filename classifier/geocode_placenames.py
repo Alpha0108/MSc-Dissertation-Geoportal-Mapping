@@ -26,7 +26,7 @@ from ons_resolver import resolve_area_code_cached
 # ---------------------------------------------------------------------------
 # CONFIG
 # ---------------------------------------------------------------------------
-TEST_MODE = True          # True: first dataset only, 5 rows. False: all, 12 rows.
+TEST_MODE = False          # True: first dataset only, 5 rows. False: all, 12 rows.
 SAMPLE_ROWS = 5 if TEST_MODE else 12
 OUT_CSV = "../outputs/experiment2_placename_results.csv"
 

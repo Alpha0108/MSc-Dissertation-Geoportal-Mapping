@@ -61,7 +61,7 @@ HEADERS  = {"User-Agent": "Mozilla/5.0 (dissertation geocoding; contact nkund@uc
 OUT_CSV  = "../outputs/experiment2_geocoding_results.csv"
 AREA_OUT_CSV = "../outputs/experiment2_areacode_results.csv"
 
-SAMPLE_ROWS = 10 if TEST_MODE else 35
+SAMPLE_ROWS = 10 if TEST_MODE else 30
 
 # LLM row view limits (see design notes).
 VIEW_MAX_VALUE = 80
