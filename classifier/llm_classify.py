@@ -15,7 +15,7 @@ from google import genai
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 _client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-# Develop on flash-lite (500/day). Switch to "gemini-3.5-flash" for the final run.
+# Developed on flash-lite (500/day); fixed for all runs.
 LLM_MODEL = "gemini-3.5-flash-lite"
 
 # The rubric given to the LLM. Identical wording to the manual/deterministic rubric,
