@@ -49,11 +49,14 @@ Within `classifier/`, the classification logic is in `try_one.py` (deterministic
 
 2. **Create an environment and install dependencies**
 
-   ```bash
+```bash
    python -m venv .venv
    .venv\Scripts\activate          # Windows;  source .venv/bin/activate on macOS/Linux
    pip install -r requirements.txt
-   ```
+```
+
+   `requirements.txt` is a full environment freeze, so the versions used for the
+   reported runs are recorded exactly.
 
 3. **Add an API key** for the LLM arm: create a `.env` file at the root
    containing `GEMINI_API_KEY=your-key`. The key is required only by
