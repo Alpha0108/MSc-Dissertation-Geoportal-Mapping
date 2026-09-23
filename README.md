@@ -21,19 +21,19 @@ manual validation.
 ```
 MSc-Dissertation-Geoportal-Mapping/
 │
-├── classifier/        # the instrument: the four-class classifier, the LLM arm,
-│                      # the scaled runs, the validation and correction scripts,
-│                      # and the geocoding experiment
-├── outputs/           # every result reported in the dissertation (see Results)
-├── src/               # catalogue analyses supporting chapters 4 and 6:
-│                      # licence and format censuses, reachability of the audited
-│                      # products, and the dataset selection for the manual audit
+├── classifier/         # the instrument: classification, scaled runs, validation, geocoding
+├── outputs/            # result files (CSV, JSON)
+├── src/                # catalogue analyses supporting chapters 4 and 6
 │
 ├── .gitignore
-├── api_test.py        # exploratory: first API connection test
+├── api_test.py         # exploratory: first API connection test
 ├── README.md
 └── requirements.txt
 ```
+
+Within `classifier/`, the classification logic is in `try_one.py` (deterministic rules) and `llm_classify.py` (LLM). The entry points are `run_all_3way.py` for the benchmark, `run_scaled.py` and `run_scaled_cda.py` for the scaled runs, `make_*_validation_sample.py` and `analyze_*_validation.py` for the validation and correction, `bootstrap.py` for the intervals, and `geocode_indirect.py` and `geocode_placenames.py` for the geocoding experiment. Area codes resolve through `ons_resolver.py`, which uses the live ONS API for Great Britain and a two-agency file chain, with `dea2014_lookup.csv`, for Northern Ireland.
+
+`src/` holds the catalogue analyses: the licence census (`license_uk.py`), the metadata-field census (`API_count2.py`), the format-field censuses (`uk_string_count.py`, `canada_string.py`), the reachability census of the 40 audited products (`check_40.py`), the record-to-product ratio (`UK_counting_caveat.py`), and the searches used to select the audited datasets.
 
 ## Installation
 
@@ -92,7 +92,7 @@ geographies are too large to version.
 
 ## Results
 
-Every result reported in the dissertation is in `outputs/`:
+Result files are in `outputs/`; the analysis scripts print the remaining tables.
 
 | Result | File | Dissertation |
 |---|---|---|
