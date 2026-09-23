@@ -21,6 +21,7 @@ manual validation.
 ```
 MSc-Dissertation-Geoportal-Mapping/
 │
+├── audit/              # manual audit workbook: ground truth for the 40 datasets
 ├── classifier/         # the instrument: classification, scaled runs, validation, geocoding
 ├── outputs/            # result files (CSV, JSON)
 ├── src/                # catalogue analyses supporting chapters 4 and 6
@@ -30,6 +31,8 @@ MSc-Dissertation-Geoportal-Mapping/
 ├── README.md
 └── requirements.txt
 ```
+
+`audit/` holds the manual audit workbook: one row per audited dataset, recording its portal, formats, accessibility, the location handles found, the class assigned by hand, the mapping route and the assessment date, with a summary sheet giving the class counts per portal. It is the ground truth against which both automated methods are measured.
 
 Within `classifier/`, the classification logic is in `try_one.py` (deterministic rules) and `llm_classify.py` (LLM). The entry points are `run_all_3way.py` for the benchmark, `run_scaled.py` and `run_scaled_cda.py` for the scaled runs, `make_*_validation_sample.py` and `analyze_*_validation.py` for the validation and correction, `bootstrap.py` for the intervals, and `geocode_indirect.py` and `geocode_placenames.py` for the geocoding experiment. Area codes resolve through `ons_resolver.py`, which uses the live ONS API for Great Britain and a two-agency file chain, with `dea2014_lookup.csv`, for Northern Ireland.
 
@@ -77,7 +80,8 @@ free-tier quota.
 
 No input data is committed to this repository, for two reasons: the portals are
 read through their APIs rather than from stored copies, and the reference
-geographies are too large to version.
+geographies are too large to version. The only data committed here is the
+manual audit workbook, which records the audit's own results.
 
 * **Portal data** is fetched at run time from
   data.gov.uk and open.canada.ca through their CKAN APIs.
@@ -96,6 +100,7 @@ Result files are in `outputs/`; the analysis scripts print the remaining tables.
 
 | Result | File | Dissertation |
 |---|---|---|
+| Manual audit of 40 datasets | `audit/Manual_Audit_Workbook.xlsx` | chapter 4 |
 | Benchmark, three judges over 40 datasets | `three_way_comparison.csv` | 6.2 |
 | Scaled runs, 400 datasets per portal | `scaled_results*.csv`, `scaled_failures*.csv` | 6.3, 6.6 |
 | Validation hand-checks, 64 per portal | `validation_sample*.csv` | 6.4 |
