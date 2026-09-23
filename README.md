@@ -21,53 +21,18 @@ manual validation.
 ```
 MSc-Dissertation-Geoportal-Mapping/
 │
-├── classifier/                      # the instrument: classification and experiments
-│   ├── try_one.py                   # core classifier: retrieval, opening, four-class rules
-│   ├── llm_classify.py              # LLM arm: excerpt, prompt, same rubric, blind
-│   ├── run_all.py                   # deterministic classifier vs manual audit
-│   ├── run_all_3way.py              # manual vs deterministic vs LLM, 40 datasets
-│   ├── run_scaled.py                # UK scaled run, 400 datasets, seed 42
-│   ├── run_scaled_cda.py            # Canada scaled run, 400 datasets, seed 43
-│   ├── make_validation_sample.py    # UK validation sample, 64 stratified, seed 7
-│   ├── make_ca_validation_sample.py # Canada validation sample, 64 stratified, seed 11
-│   ├── run_llm_on_validation.py     # blind LLM run, saved before the manual pass
-│   ├── analyze_uk_validation.py     # UK confusion matrix and corrected estimates
-│   ├── analyze_ca_validation.py     # Canada confusion matrix and corrected estimates
-│   ├── bootstrap.py                 # 95% intervals for the corrected estimates
-│   ├── diag_ca_failures.py          # causes of the Canadian retrieval failures
-│   ├── geocode_indirect.py          # geocoding: postcode and area-code routes
-│   ├── geocode_placenames.py        # geocoding: place names, with containment test
-│   ├── ons_resolver.py              # ONS API for GB; file chain for Northern Ireland
-│   ├── precheck_fetch.py            # zero-quota pre-check of the geocoding pool
-│   └── dea2014_lookup.csv           # NI District Electoral Area lookup (OSNI, NISRA)
+├── classifier/        # the instrument: the four-class classifier, the LLM arm,
+│                      # the scaled runs, the validation and correction scripts,
+│                      # and the geocoding experiment
+├── outputs/           # every result reported in the dissertation (see Results)
+├── src/               # catalogue analyses supporting chapters 4 and 6:
+│                      # licence and format censuses, reachability of the audited
+│                      # products, and the dataset selection for the manual audit
 │
-├── src/                             # catalogue analyses supporting chapters 4 and 6
-│   ├── license_uk.py                # licence census of the whole UK catalogue
-│   ├── API_count2.py                # census of metadata fields across the catalogue
-│   ├── sanity3_uk.py                # share of records explicitly restricted (0.14%)
-│   ├── uk_string_count.py           # format-field census, UK
-│   ├── canada_string.py             # format-field census, Canada
-│   ├── check_40.py                  # reachability census of the 40 audited products
-│   ├── UK_counting_caveat.py        # record-to-product ratio (0.80)
-│   ├── stale.py                     # retirement and supersession markers
-│   └── ...                          # dataset selection and per-publisher checks
-│
-├── outputs/                         # all results reported in the dissertation
-│   ├── three_way_comparison.csv     # benchmark, 40 datasets
-│   ├── classifier_vs_manual.csv     # deterministic classifier vs manual audit
-│   ├── scaled_results.csv           # UK scaled run
-│   ├── scaled_results_canada.csv    # Canada scaled run
-│   ├── scaled_failures.csv          # UK retrieval and classification failures, by cause
-│   ├── scaled_failures_canada.csv   # Canada failures, by cause
-│   ├── ca_failure_diagnosis.csv     # post-hoc diagnosis of the Canadian failures
-│   ├── validation_sample.csv        # UK hand-check, with manual ground truth
-│   ├── validation_sample_canada.csv # Canada hand-check
-│   ├── validation_llm_hidden.csv    # blind LLM verdicts
-│   ├── experiment2_*.csv            # geocoding results by route
-│   └── uk_licences.json             # licence census
-│
-├── requirements.txt
-└── README.md
+├── .gitignore
+├── api_test.py        # exploratory: first API connection test
+├── README.md
+└── requirements.txt
 ```
 
 ## Installation
